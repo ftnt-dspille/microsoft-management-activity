@@ -1,0 +1,6 @@
+# Models contract: fsr_playbooks.connectors.contract lives in the framework's
+# published dist (packaging/fsr_playbooks), pinned to the commit below.
+fsr-playbooks @ git+https://github.com/ftnt-dspille/fsr-playbook-framework.git@8c9b1990d3a388979a31519c2cf5edafa27aa159#subdirectory=packaging/fsr_playbooks
+pydantic>=2
+requests>=2.31
+pytest>=8
