@@ -1,5 +1,10 @@
 # Microsoft Management Activity connector: release notes
 
+## 1.0.2
+
+- The connector icons are its own: a generic audit-log glyph (small, medium and large PNGs). They replace the SharePoint placeholders. No Microsoft logos or trademarks.
+- The offline sanitize check decodes base64 tokens and applies the same leak patterns to the decoded text. Live fixtures were already clean.
+
 ## 1.0.1
 
 Start Subscription is idempotent: a content type that is already enabled (AF20024) returns the

@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 CFG = [
     {"name": "tenant_id", "title": "Tenant ID", "type": "text", "required": True,

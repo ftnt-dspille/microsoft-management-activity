@@ -239,3 +239,12 @@ def test_start_subscription_other_errors_still_raise(token_config, patched_sessi
     with pytest.raises(Exception) as info:
         OPS['start_subscription'](token_config, {'content_type': 'Audit.General'})
     assert 'AF10001' in str(info.value)
+
+
+def test_info_json_icons_are_png_at_the_declared_sizes():
+    import struct
+    info = json.loads((REPO / 'info.json').read_text())
+    for key, size in (('icon_small_name', 32), ('icon_large_name', 80)):
+        head = (REPO / 'images' / info[key]).read_bytes()[:24]
+        assert head[:8] == b'\x89PNG\r\n\x1a\n', info[key]
+        assert struct.unpack('>II', head[16:24]) == (size, size), info[key]

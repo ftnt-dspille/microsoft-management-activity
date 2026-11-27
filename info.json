@@ -1,7 +1,7 @@
 {
   "name": "microsoft-management-activity",
   "label": "Microsoft Management Activity",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Microsoft 365 audit log (Office 365 Management Activity API) on manage.office.com. Enable and disable audit subscriptions, list the content blobs of a content type for a window, fetch the audit records of a blob, and pull audit events since a time with a resume cursor. Use it for audit-driven detections (SharePoint sharing, mailbox rules, Entra sign-ins and admin actions). Application-only (client credentials): the app needs ActivityFeed.Read with admin consent, and the audit subscriptions must be enabled for the tenant.",
   "publisher": "Fortinet",
   "cs_approved": false,
