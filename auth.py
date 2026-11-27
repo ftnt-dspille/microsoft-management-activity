@@ -20,7 +20,7 @@ except ImportError:  # offline tests and local tooling
     def update_connnector_config(*args, **kwargs):
         raise ConnectorError('update_connnector_config is unavailable outside FortiSOAR')
 
-logger = get_logger('microsoft-management-activity')
+logger = get_logger('microsoft-management-activity-v2')
 
 LOGIN_HOST = 'https://login.microsoftonline.com'
 MANAGE_API_ROOT = 'https://manage.office.com/api/v1.0'

@@ -34,7 +34,7 @@ are the documented per-workload fields, flattened as OPTIONAL (a record
 carries only the schemas that apply; ``extra="allow"`` preserves the rest).
 
 Provenance for every model here, until live captures land under
-``scratch/captures/microsoft-management-activity/`` and are promoted:
+``scratch/captures/microsoft-management-activity-v2/`` and are promoted:
 
     Provenance: docs-derived (Microsoft Learn, Office 365 Management
     Activity API reference + schema), live-capture pending.
@@ -77,7 +77,7 @@ PROVENANCE = (
     "Activity API reference + schema), live-capture pending."
 )
 
-CONNECTOR = "microsoft-management-activity"
+CONNECTOR = "microsoft-management-activity-v2"
 
 MANAGE_API_ROOT: Final = "https://manage.office.com/api/v1.0"
 #: The only scope the activity feed accepts (ActivityFeed.Read).

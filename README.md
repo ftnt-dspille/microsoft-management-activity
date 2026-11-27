@@ -1,4 +1,4 @@
-# microsoft-management-activity
+# microsoft-management-activity-v2
 
 FortiSOAR connector for the Office 365 Management Activity API (the Microsoft 365 audit log,
 `https://manage.office.com/api/v1.0/{tenant}/activity/feed`).
@@ -56,7 +56,7 @@ uv pip install --python .venv/bin/python -r requirements-dev.txt
 The live suite reads `M365_TENANT_ID`, `M365_CLIENT_ID` and `M365_CLIENT_SECRET` from the
 environment or from a local, gitignored `scratch/.env.m365`. Without them it skips.
 
-Packaging: `scripts/package.sh` writes `dist/microsoft-management-activity-<version>.tgz`.
+Packaging: `scripts/package.sh` writes `dist/microsoft-management-activity-v2-<version>.tgz`.
 
 ## Playbooks
 

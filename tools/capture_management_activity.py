@@ -61,7 +61,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTDIR = REPO_ROOT / "scratch" / "captures"
 DEFAULT_ENV_FILE = REPO_ROOT / "scratch" / ".env.m365"
 AUTH_URL = "https://login.microsoftonline.com"
-_CAPTURE_DIR_NAME = "microsoft-management-activity"
+_CAPTURE_DIR_NAME = "microsoft-management-activity-v2"
 _TIMEOUT = 60
 
 _DOCS = (
@@ -351,7 +351,7 @@ def capture(
 
 def _write_index(out_dir: Path, summary: dict[str, Any]) -> Path:
     lines = [
-        "# microsoft-management-activity capture index",
+        "# microsoft-management-activity-v2 capture index",
         "",
         f"captured_at: {summary['captured_at']}",
         f"tenant: {summary['tenant_id']}",
@@ -403,7 +403,7 @@ def _write_index(out_dir: Path, summary: dict[str, Any]) -> Path:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Capture live Office 365 Management Activity API "
-        "fixtures into scratch/captures/microsoft-management-activity/"
+        "fixtures into scratch/captures/microsoft-management-activity-v2/"
     )
     parser.add_argument("--outdir", type=Path, default=DEFAULT_OUTDIR)
     parser.add_argument(

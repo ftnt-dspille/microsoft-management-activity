@@ -1,4 +1,4 @@
-# Live fixtures (microsoft-management-activity 1.0.1)
+# Live fixtures (microsoft-management-activity-v2 1.0.1)
 
 Responses captured through the installed connector on a FortiSOAR lab box, then
 sanitized. Every GUID, address, host, IP, capture date and lab tag is a placeholder

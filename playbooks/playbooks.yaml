@@ -11,16 +11,16 @@
 # are in Audit.Exchange. Audit.General does not carry those workloads, so this playbook
 # reads both feeds.
 #
-# connectors: microsoft-management-activity (config: M365 Lab Management Activity)
+# connectors: microsoft-management-activity-v2 (config: M365 Lab Management Activity)
 
-collection: SOC Use Cases - Microsoft Management Activity (lab)
+collection: SOC Use Cases - Microsoft Management Activity v2 (lab)
 description: >-
   Audit-driven detections over the Office 365 Management Activity feed: pull the
   SharePoint and Exchange audit records since a time and raise one alert when they
   include suspicious sharing or mailbox rule events.
 visible: true
 tags:
-  - microsoft-management-activity
+  - microsoft-management-activity-v2
   - Microsoft
   - use-case
 playbooks:
@@ -51,7 +51,7 @@ playbooks:
 
   - name: Pull SharePoint Events
     type: connector
-    connector: microsoft-management-activity
+    connector: microsoft-management-activity-v2
     operation: pull_audit_events
     config: ''
     params:
@@ -79,7 +79,7 @@ playbooks:
 
   - name: Pull Exchange Events
     type: connector
-    connector: microsoft-management-activity
+    connector: microsoft-management-activity-v2
     operation: pull_audit_events
     config: ''
     params:

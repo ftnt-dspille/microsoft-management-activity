@@ -1,5 +1,10 @@
 # Microsoft Management Activity connector: release notes
 
+## 2.0.0
+
+- Renamed the connector to `microsoft-management-activity-v2` (label "Microsoft Management Activity v2"). It was `microsoft-management-activity`. Install `microsoft-management-activity-v2` alongside `microsoft-management-activity`: this is a separate connector, not an upgrade in place, and `microsoft-management-activity` and its configurations are left as they are.
+- Sample playbooks moved to the collection "SOC Use Cases - Microsoft Management Activity v2 (lab)", so they do not overwrite the `microsoft-management-activity` playbooks.
+
 ## 1.0.2
 
 - The connector icons are its own: a generic audit-log glyph (small, medium and large PNGs). They replace the SharePoint placeholders. No Microsoft logos or trademarks.
@@ -26,5 +31,5 @@ ActivityFeed.Read with admin consent. The token is cached in the configuration.
 Guardrails: every call is limited to the manage.office.com host, content windows are at most
 24 hours and at most 7 days back, and content types are validated before any call.
 
-This is a new connector, not an upgrade of microsoft-management-activity-api (the stock
+This is a new connector, not an upgrade of microsoft-management-activity-v2-api (the stock
 1.0.1 connector, which keeps its own name and configurations on a FortiSOAR box).

@@ -16,7 +16,7 @@ The audit plane went live recently, so "subscribed but zero blobs yet" is a
 normal outcome: those tests SKIP, they do not fail. A fetched blob's records
 MUST validate through the content type's page model -- a ValidationError is
 a real model bug and fails loudly with the verbatim error. Fixtures land in
-``scratch/captures/microsoft-management-activity/`` (gitignored).
+``scratch/captures/microsoft-management-activity-v2/`` (gitignored).
 """
 
 from __future__ import annotations

@@ -434,4 +434,4 @@ def test_driver_module_exports_the_readonly_surface() -> None:
     cap = _driver()
     assert cap.MAX_PAGES >= 1
     assert set(cap._CONTENT_SLUG) == {"Audit.AzureActiveDirectory", "Audit.General"}
-    assert cap._CAPTURE_DIR_NAME == "microsoft-management-activity"
+    assert cap._CAPTURE_DIR_NAME == "microsoft-management-activity-v2"

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the connector bundle FortiSOAR installs:
-# dist/microsoft-management-activity-<version>.tgz, unpacking to a single
-# microsoft-management-activity/ directory.
+# dist/microsoft-management-activity-v2-<version>.tgz, unpacking to a single
+# microsoft-management-activity-v2/ directory.
 #
 # Prefers git-tracked files; before the first commit it falls back to the
 # working tree minus tests, packaging furniture and caches.

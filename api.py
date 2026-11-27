@@ -18,7 +18,7 @@ from connectors.core.connector import ConnectorError, get_logger
 
 from . import auth
 
-logger = get_logger('microsoft-management-activity')
+logger = get_logger('microsoft-management-activity-v2')
 
 MANAGE_HOST = 'manage.office.com'
 MAX_RETRIES = 3

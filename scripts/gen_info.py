@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.0.2"
+VERSION = "2.0.0"
 
 CFG = [
     {"name": "tenant_id", "title": "Tenant ID", "type": "text", "required": True,
@@ -87,8 +87,8 @@ def _schema(props):
 def build():
     info = json.loads((ROOT / "info.json").read_text()) if (ROOT / "info.json").exists() else {}
     info.update({
-        "name": "microsoft-management-activity",
-        "label": "Microsoft Management Activity",
+        "name": "microsoft-management-activity-v2",
+        "label": "Microsoft Management Activity v2",
         "version": VERSION,
         "description": (
             "Microsoft 365 audit log (Office 365 Management Activity API) on manage.office.com. Enable and "

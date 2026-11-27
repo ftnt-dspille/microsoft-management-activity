@@ -21,7 +21,7 @@ from connectors.core.connector import ConnectorError, get_logger
 
 from .api import ActivityClient, assert_manage_host
 
-logger = get_logger('microsoft-management-activity')
+logger = get_logger('microsoft-management-activity-v2')
 
 CONTENT_TYPE_RE = re.compile(r'^(Audit\.[A-Za-z]+|DLP\.All)$')
 WINDOW = timedelta(hours=24)
