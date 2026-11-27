@@ -35,8 +35,10 @@ Per-file provenance:
   intra-system GUID IntraSystemId where the schema table says
   IntraSystemsId).
   Tenant GUIDs (OrganizationId, ActorContextId, TargetContextId) and the
-  public ClientIP are replaced with 00000000 / RFC 5737 placeholders; the
-  remaining values are the doc sample's.
+  public ClientIP are replaced with 00000000 / RFC 5737 placeholders, and so
+  are the record, object and context GUIDs (00000000-0000-0000-0000-0000000000NN).
+  Generated general-page records use fixed 2000-01-01 timestamps and a
+  placeholder user email.
 
 - content_records_general.json
   ASSEMBLED, not a verbatim doc sample: four records built field-by-field

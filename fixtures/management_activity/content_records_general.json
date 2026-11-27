@@ -1,7 +1,7 @@
 [
     {
-        "CreationTime": "2026-11-25T09:15:02",
-        "Id": "3f2a6b1c-0000-4a7e-9c31-6b5d2f8a9e01",
+        "CreationTime": "2000-01-01T00:00:00",
+        "Id": "00000000-0000-0000-0000-000000000020",
         "RecordType": 1,
         "Operation": "Set-Mailbox",
         "OrganizationId": "00000000-0000-0000-0000-000000000000",
@@ -36,13 +36,13 @@
         "Scope": 0
     },
     {
-        "CreationTime": "2026-11-25T09:20:47",
-        "Id": "5b8c2d4e-0000-4f19-8d22-7c4e3a1b8f02",
+        "CreationTime": "2000-01-01T00:05:00",
+        "Id": "00000000-0000-0000-0000-000000000021",
         "RecordType": 6,
         "Operation": "FileDownloaded",
         "OrganizationId": "00000000-0000-0000-0000-000000000000",
         "UserType": 0,
-        "UserKey": "i:0h.f|tenant|10030000a1b2c3d4@live.com",
+        "UserKey": "i:0h.f|tenant|user@contoso.example",
         "Workload": "OneDrive",
         "UserId": "auditor@contoso.example",
         "ClientIP": "203.0.113.51",
@@ -62,8 +62,8 @@
         "ApplicationDisplayName": "Microsoft SharePoint"
     },
     {
-        "CreationTime": "2026-11-25T09:31:10",
-        "Id": "7d1e4f6a-0000-4b28-9e55-8d5f4c2a9b03",
+        "CreationTime": "2000-01-01T00:10:00",
+        "Id": "00000000-0000-0000-0000-000000000022",
         "RecordType": 25,
         "Operation": "MemberAdded",
         "OrganizationId": "00000000-0000-0000-0000-000000000000",
@@ -86,8 +86,8 @@
         ]
     },
     {
-        "CreationTime": "2026-11-25T09:44:38",
-        "Id": "9a2b5c8d-0000-4c63-8f66-9e6a5d3b8c04",
+        "CreationTime": "2000-01-01T00:15:00",
+        "Id": "00000000-0000-0000-0000-000000000023",
         "RecordType": 11,
         "Operation": "DlpRuleMatch",
         "OrganizationId": "00000000-0000-0000-0000-000000000000",

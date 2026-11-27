@@ -1,7 +1,7 @@
 [
     {
         "CreationTime": "2015-06-29T20:03:19",
-        "Id": "80c76bd2-9d81-4c57-a97a-accfc3443dca",
+        "Id": "00000000-0000-0000-0000-000000000001",
         "Operation": "PasswordLogonInitialAuthUsingPassword",
         "OrganizationId": "00000000-0000-0000-0000-000000000000",
         "RecordType": 9,
@@ -25,7 +25,7 @@
     },
     {
         "CreationTime": "2015-06-29T20:03:34",
-        "Id": "4e655d3f-35fa-42e0-b050-264b2d255c7a",
+        "Id": "00000000-0000-0000-0000-000000000002",
         "Operation": "PasswordLogonInitialAuthUsingPassword",
         "OrganizationId": "00000000-0000-0000-0000-000000000000",
         "RecordType": 9,
@@ -43,7 +43,7 @@
     },
     {
         "CreationTime": "2015-06-29T20:04:55",
-        "Id": "b567caf0-088e-4c1c-a4ea-633a1e3d66c8",
+        "Id": "00000000-0000-0000-0000-000000000003",
         "Operation": "Add User.",
         "OrganizationId": "00000000-0000-0000-0000-000000000000",
         "RecordType": 8,
@@ -56,7 +56,7 @@
         "AzureActiveDirectoryEventType": 0,
         "Actor": [
             {
-                "ID": "1cef1fdb-ff52-48c4-8e4e-dfb5ea83d357",
+                "ID": "00000000-0000-0000-0000-000000000004",
                 "Type": 2
             },
             {
@@ -69,8 +69,8 @@
             }
         ],
         "ActorContextId": "00000000-0000-0000-0000-000000000000",
-        "InterSystemsId": "c2ced078-ad57-4079-a743-5c37f5284790",
-        "IntraSystemId": "d1497f7e-15b4-49aa-83ad-11a17ca4a2f4",
+        "InterSystemsId": "00000000-0000-0000-0000-000000000005",
+        "IntraSystemId": "00000000-0000-0000-0000-000000000006",
         "Target": [
             {
                 "ID": "user001@contoso.onmicrosoft.com",

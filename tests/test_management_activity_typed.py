@@ -117,10 +117,10 @@ def test_aad_records_validate_through_both_page_models() -> None:
     assert admin.RecordType == 8
     assert admin.ClientIP is None
     assert admin.LoginStatus is None
-    assert admin.IntraSystemId == "d1497f7e-15b4-49aa-83ad-11a17ca4a2f4"
+    assert admin.IntraSystemId == "00000000-0000-0000-0000-000000000006"
     assert admin.IntraSystemsId is None
     assert admin.Actor is not None and admin.Target is not None
-    assert admin.Actor[0].ID == "1cef1fdb-ff52-48c4-8e4e-dfb5ea83d357"
+    assert admin.Actor[0].ID == "00000000-0000-0000-0000-000000000004"
 
 
 def test_general_records_validate_through_both_page_models() -> None:
