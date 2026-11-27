@@ -1,0 +1,7 @@
+{
+  "operation": "get_content",
+  "params": {
+    "content_uri": "https://contoso.example/blob"
+  },
+  "error": "Refusing to call a host other than the Management Activity API (example.com)  Connector :: microsoft-management-activityV1.0.1"
+}

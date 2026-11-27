@@ -1,0 +1,26 @@
+{
+  "status_code": 200,
+  "next_page_uri": null,
+  "body": [
+    {
+      "contentType": "Audit.AzureActiveDirectory",
+      "status": "enabled",
+      "webhook": null
+    },
+    {
+      "contentType": "Audit.Exchange",
+      "status": "enabled",
+      "webhook": null
+    },
+    {
+      "contentType": "Audit.General",
+      "status": "enabled",
+      "webhook": null
+    },
+    {
+      "contentType": "Audit.SharePoint",
+      "status": "enabled",
+      "webhook": null
+    }
+  ]
+}

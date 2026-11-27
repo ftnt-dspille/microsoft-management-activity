@@ -525,14 +525,68 @@ CONTENT_PAGE_MODELS: dict[str, Any] = {
     GENERAL_CONTENT_TYPE: GeneralAuditRecordPage,
 }
 
+class HealthCheckResult(_WireModel):
+    """``health_check`` output: token and tenant work, subscriptions readable.
+
+    Provenance: connector-derived (operations.health_check), live-verified on 8.0.1.
+    """
+
+    status: Literal["ok"]
+    subscription_count: int
+    enabled_content_types: list[str]
+
+
+class StopSubscriptionResult(_WireModel):
+    """``stop_subscription`` output (the API itself answers an empty 200).
+
+    Provenance: connector-derived (operations.stop_subscription).
+    """
+
+    content_type: str
+    stopped: Literal[True]
+
+
+class PullAuditEventsResult(_WireModel):
+    """``pull_audit_events`` output: records walked from 24-hour windows.
+
+    ``window_end`` is the cursor to resume from; ``truncated`` is true when the
+    record limit stopped the walk before ``until``.
+
+    Provenance: connector-derived (operations.pull_audit_events).
+    """
+
+    content_type: str
+    records: list[dict[str, Any]]
+    count: int
+    blobs_fetched: int
+    windows: int
+    window_start: str
+    window_end: str
+    truncated: bool
+
+
+class ApiRequestResult(_WireModel):
+    """``execute_api_request`` output: the raw status, paging link and body.
+
+    Provenance: connector-derived (operations.execute_api_request).
+    """
+
+    status_code: int
+    next_page_uri: str | None = None
+    body: Any = None
+
+
 #: Op -> model registry for the activity feed's REST operations.
-#: ``stop_subscription`` answers an
-#: empty 200 and has no model.
+#: Every connector operation has an output model here (the models-contract gate).
 OPERATION_MODELS: dict[str, Any] = {
+    "health_check": HealthCheckResult,
     "list_subscriptions": SubscriptionsPage,
     "start_subscription": SubscriptionListItem,
+    "stop_subscription": StopSubscriptionResult,
     "list_content": ContentPage,
     "get_content": AuditRecordPage,
+    "pull_audit_events": PullAuditEventsResult,
+    "execute_api_request": ApiRequestResult,
 }
 
 RecordPage: TypeAlias = EntraAuditRecordPage | GeneralAuditRecordPage
@@ -567,6 +621,10 @@ __all__ = [
     "ActivityAPIErrorBody",
     "ManagementActivityAPIError",
     "CONTENT_PAGE_MODELS",
+    "HealthCheckResult",
+    "StopSubscriptionResult",
+    "PullAuditEventsResult",
+    "ApiRequestResult",
     "OPERATION_MODELS",
     "RecordPage",
 ]

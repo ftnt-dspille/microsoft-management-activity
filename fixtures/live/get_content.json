@@ -1,0 +1,1060 @@
+[
+  {
+    "CreationTime": "2000-01-01T22:26:50",
+    "Id": "00000000-0000-0000-0000-000000000002",
+    "Operation": "RunAntiVirusScan",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 110,
+    "UserKey": "AAD_AppName_example-app",
+    "UserType": 5,
+    "Workload": "MicrosoftDefenderForEndpoint",
+    "UserId": "AAD_AppName_example-app",
+    "ClientIP": "192.0.2.1",
+    "ActorContextId": null,
+    "AppAccessContext": {
+      "ClientAppId": "AAD_AppName_example-app",
+      "ClientAppName": "AAD_AppName_example-app"
+    },
+    "DeviceId": "d9233d1266070deec0798d8d182f862deb7556bd",
+    "DeviceName": "WIN-LA4M98J7VSJ",
+    "DeviceGroup": null,
+    "ActionComment": "FortiSOAR scenario D live test: quick AV scan",
+    "ActionScope": "Quick"
+  },
+  {
+    "CreationTime": "2000-01-01T22:28:11",
+    "Id": "00000000-0000-0000-0000-000000000003",
+    "Operation": "IsolateDevice",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 110,
+    "UserKey": "AAD_AppName_example-app",
+    "UserType": 5,
+    "Workload": "MicrosoftDefenderForEndpoint",
+    "UserId": "AAD_AppName_example-app",
+    "ClientIP": "192.0.2.1",
+    "ActorContextId": null,
+    "AppAccessContext": {
+      "ClientAppId": "AAD_AppName_example-app",
+      "ClientAppName": "AAD_AppName_example-app"
+    },
+    "DeviceId": "d9233d1266070deec0798d8d182f862deb7556bd",
+    "DeviceName": "WIN-LA4M98J7VSJ",
+    "DeviceGroup": null,
+    "ActionComment": "FortiSOAR scenario D live test: isolate",
+    "ActionScope": "Full"
+  },
+  {
+    "CreationTime": "2000-01-01T22:29:33",
+    "Id": "00000000-0000-0000-0000-000000000004",
+    "Operation": "CollectInvestigationPackage",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 110,
+    "UserKey": "AAD_AppName_example-app",
+    "UserType": 5,
+    "Workload": "MicrosoftDefenderForEndpoint",
+    "UserId": "AAD_AppName_example-app",
+    "ClientIP": "192.0.2.1",
+    "ActorContextId": null,
+    "AppAccessContext": {
+      "ClientAppId": "AAD_AppName_example-app",
+      "ClientAppName": "AAD_AppName_example-app"
+    },
+    "DeviceId": "d9233d1266070deec0798d8d182f862deb7556bd",
+    "DeviceName": "WIN-LA4M98J7VSJ",
+    "DeviceGroup": null,
+    "ActionComment": "FortiSOAR scenario D live test: investigation package",
+    "ActionScope": "Quick"
+  },
+  {
+    "CreationTime": "2000-01-01T22:28:55",
+    "Id": "00000000-0000-0000-0000-000000000005",
+    "Operation": "ReleaseFromIsolation",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 110,
+    "UserKey": "AAD_AppName_example-app",
+    "UserType": 5,
+    "Workload": "MicrosoftDefenderForEndpoint",
+    "UserId": "AAD_AppName_example-app",
+    "ClientIP": "192.0.2.1",
+    "ActorContextId": null,
+    "AppAccessContext": {
+      "ClientAppId": "AAD_AppName_example-app",
+      "ClientAppName": "AAD_AppName_example-app"
+    },
+    "DeviceId": "d9233d1266070deec0798d8d182f862deb7556bd",
+    "DeviceName": "WIN-LA4M98J7VSJ",
+    "DeviceGroup": null,
+    "ActionComment": "FortiSOAR scenario D live test: release",
+    "ActionScope": null
+  },
+  {
+    "CreationTime": "2000-01-01T22:32:46",
+    "Id": "00000000-0000-0000-0000-000000000006",
+    "Operation": "RestrictAppExecution",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 110,
+    "UserKey": "AAD_AppName_example-app",
+    "UserType": 5,
+    "Workload": "MicrosoftDefenderForEndpoint",
+    "UserId": "AAD_AppName_example-app",
+    "ClientIP": "192.0.2.1",
+    "ActorContextId": null,
+    "AppAccessContext": {
+      "ClientAppId": "AAD_AppName_example-app",
+      "ClientAppName": "AAD_AppName_example-app"
+    },
+    "DeviceId": "d9233d1266070deec0798d8d182f862deb7556bd",
+    "DeviceName": "WIN-LA4M98J7VSJ",
+    "DeviceGroup": null,
+    "ActionComment": "FortiSOAR scenario D live test: restrict",
+    "ActionScope": null
+  },
+  {
+    "CreationTime": "2000-01-01T22:51:15",
+    "Id": "00000000-0000-0000-0000-000000000007",
+    "Operation": "RemoveAppRestrictions",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 110,
+    "UserKey": "AAD_AppName_example-app",
+    "UserType": 5,
+    "Workload": "MicrosoftDefenderForEndpoint",
+    "UserId": "AAD_AppName_example-app",
+    "ClientIP": "192.0.2.1",
+    "ActorContextId": null,
+    "AppAccessContext": {
+      "ClientAppId": "AAD_AppName_example-app",
+      "ClientAppName": "AAD_AppName_example-app"
+    },
+    "DeviceId": "d9233d1266070deec0798d8d182f862deb7556bd",
+    "DeviceName": "WIN-LA4M98J7VSJ",
+    "DeviceGroup": null,
+    "ActionComment": "FortiSOAR scenario D live test: unrestrict",
+    "ActionScope": null
+  },
+  {
+    "CreationTime": "2000-01-01T22:59:07",
+    "Id": "00000000-0000-0000-0000-000000000008",
+    "Operation": "IsolateDevice",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 110,
+    "UserKey": "AAD_AppName_example-app",
+    "UserType": 5,
+    "Workload": "MicrosoftDefenderForEndpoint",
+    "UserId": "AAD_AppName_example-app",
+    "ClientIP": "192.0.2.1",
+    "ActorContextId": null,
+    "AppAccessContext": {
+      "ClientAppId": "AAD_AppName_example-app",
+      "ClientAppName": "AAD_AppName_example-app"
+    },
+    "DeviceId": "d9233d1266070deec0798d8d182f862deb7556bd",
+    "DeviceName": "WIN-LA4M98J7VSJ",
+    "DeviceGroup": null,
+    "ActionComment": "FortiSOAR scenario D: isolate for Defender incident 1 (analyst decision)",
+    "ActionScope": "Full"
+  },
+  {
+    "CreationTime": "2000-01-01T23:00:13",
+    "Id": "00000000-0000-0000-0000-000000000009",
+    "Operation": "ReleaseFromIsolation",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 110,
+    "UserKey": "AAD_AppName_example-app",
+    "UserType": 5,
+    "Workload": "MicrosoftDefenderForEndpoint",
+    "UserId": "AAD_AppName_example-app",
+    "ClientIP": "192.0.2.1",
+    "ActorContextId": null,
+    "AppAccessContext": {
+      "ClientAppId": "AAD_AppName_example-app",
+      "ClientAppName": "AAD_AppName_example-app"
+    },
+    "DeviceId": "d9233d1266070deec0798d8d182f862deb7556bd",
+    "DeviceName": "WIN-LA4M98J7VSJ",
+    "DeviceGroup": null,
+    "ActionComment": "FortiSOAR scenario D live run: release after isolate branch",
+    "ActionScope": null
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Phishing incident response - search 2000-01-01T22:59:48.760085+00:00",
+    "QueryId": "00000000-0000-0000-0000-000000000011",
+    "QueryText": "EXAMPLE-20000101-2257",
+    "PersonIds": [
+      "d3cd8055c15747c6a66e25440d8eba48",
+      "fab7973737aa4150ad6709a82871d956"
+    ],
+    "Sources": [],
+    "NonCustodianSourceIds": [],
+    "Id": "00000000-0000-0000-0000-000000000012",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:00:47",
+    "Operation": "QueryCreated",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Cara Chen",
+    "CustodianId": "fab7973737aa4150ad6709a82871d956",
+    "ContactEmail": "user1@example.test",
+    "Id": "00000000-0000-0000-0000-000000000014",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:00:31",
+    "Operation": "CustodianUpdate",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Cara Chen",
+    "CustodianId": "fab7973737aa4150ad6709a82871d956",
+    "ContactEmail": "user1@example.test",
+    "Id": "00000000-0000-0000-0000-000000000015",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:00:18",
+    "Operation": "CustodianCreated",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Alicia Archer",
+    "CustodianId": "d3cd8055c15747c6a66e25440d8eba48",
+    "ContactEmail": "user2@example.test",
+    "Id": "00000000-0000-0000-0000-000000000016",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:00:11",
+    "Operation": "CustodianCreated",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Alicia Archer",
+    "CustodianId": "d3cd8055c15747c6a66e25440d8eba48",
+    "ContactEmail": "user2@example.test",
+    "Id": "00000000-0000-0000-0000-000000000017",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:00:26",
+    "Operation": "CustodianUpdate",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Phishing incident response - search 2000-01-01T22:59:48.760085+00:00",
+    "QueryId": "00000000-0000-0000-0000-000000000011",
+    "QueryText": "EXAMPLE-20000101-2257",
+    "PersonIds": [
+      "00000000-0000-0000-0000-000000000018",
+      "00000000-0000-0000-0000-000000000019"
+    ],
+    "ExtendedProperties": [
+      {
+        "Name": "Source",
+        "Value": "GraphApi"
+      }
+    ],
+    "Id": "00000000-0000-0000-0000-000000000020",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:00:52",
+    "Operation": "SearchViewed",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CreationTime": "2000-01-01T22:59:29",
+    "Id": "00000000-0000-0000-0000-000000000021",
+    "Operation": "UpdateIncidentStatus",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 232,
+    "UserKey": "",
+    "UserType": 5,
+    "Workload": "Microsoft365Defender",
+    "UserId": "",
+    "ClientIP": "::ffff:192.0.2.2",
+    "ActorContextId": null,
+    "AppAccessContext": {
+      "ClientAppId": null,
+      "ClientAppName": null
+    },
+    "IncidentId": 1,
+    "AssignedTo": null,
+    "Status": "InProgress",
+    "Comment": null,
+    "Requestor": null,
+    "IncidentTags": null,
+    "Classification": null,
+    "Severity": null,
+    "ResolvingComment": null
+  },
+  {
+    "CreationTime": "2000-01-01T22:59:29",
+    "Id": "00000000-0000-0000-0000-000000000022",
+    "Operation": "UnAssignUserFromIncident",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 232,
+    "UserKey": "",
+    "UserType": 5,
+    "Workload": "Microsoft365Defender",
+    "UserId": "",
+    "ClientIP": "::ffff:192.0.2.2",
+    "ActorContextId": null,
+    "AppAccessContext": {
+      "ClientAppId": null,
+      "ClientAppName": null
+    },
+    "IncidentId": 1,
+    "AssignedTo": null,
+    "Status": null,
+    "Comment": null,
+    "Requestor": null,
+    "IncidentTags": null,
+    "Classification": null,
+    "Severity": null,
+    "ResolvingComment": null
+  },
+  {
+    "CreationTime": "2000-01-01T22:59:29",
+    "Id": "00000000-0000-0000-0000-000000000023",
+    "Operation": "AddCommentToIncident",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 232,
+    "UserKey": "",
+    "UserType": 5,
+    "Workload": "Microsoft365Defender",
+    "UserId": "",
+    "ClientIP": "::ffff:192.0.2.2",
+    "ActorContextId": null,
+    "AppAccessContext": {
+      "ClientAppId": null,
+      "ClientAppName": null
+    },
+    "IncidentId": 1,
+    "AssignedTo": null,
+    "Status": null,
+    "Comment": "FortiSOAR endpoint response on WIN-LA4M98J7VSJ: isolate finished Succeeded (machine action 00000000-0000-0000-0000-000000000024).",
+    "Requestor": null,
+    "IncidentTags": null,
+    "Classification": null,
+    "Severity": null,
+    "ResolvingComment": null
+  },
+  {
+    "CreationTime": "2000-01-01T22:59:29",
+    "Id": "00000000-0000-0000-0000-000000000025",
+    "Operation": "AddTagsToIncident",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 232,
+    "UserKey": "",
+    "UserType": 5,
+    "Workload": "Microsoft365Defender",
+    "UserId": "",
+    "ClientIP": "::ffff:192.0.2.2",
+    "ActorContextId": null,
+    "AppAccessContext": {
+      "ClientAppId": null,
+      "ClientAppName": null
+    },
+    "IncidentId": 1,
+    "AssignedTo": null,
+    "Status": null,
+    "Comment": null,
+    "Requestor": null,
+    "IncidentTags": "fortisoar-endpoint-response",
+    "Classification": null,
+    "Severity": null,
+    "ResolvingComment": null
+  },
+  {
+    "ExtendedProperties": [
+      {
+        "Name": "SearchIds",
+        "Value": "00000000-0000-0000-0000-000000000011"
+      },
+      {
+        "Name": "ActionId",
+        "Value": "6946f4fd93034cdf913ca56f7805cf3f"
+      },
+      {
+        "Name": "JobType",
+        "Value": "StartEstimateJob"
+      }
+    ],
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Phishing incident response - search 2000-01-01T22:59:48.760085+00:00",
+    "QueryId": "00000000-0000-0000-0000-000000000011",
+    "QueryText": "EXAMPLE-20000101-2257",
+    "Id": "00000000-0000-0000-0000-000000000026",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:01:00",
+    "Operation": "SearchStarted",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "ObjectId": "Phishing incident response - search 2000-01-01T22:59:48.760085+00:00",
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Phishing incident response - search 2000-01-01T22:59:48.760085+00:00",
+    "QueryId": "00000000-0000-0000-0000-000000000011",
+    "QueryText": "EXAMPLE-20000101-2257",
+    "PersonIds": [
+      "00000000-0000-0000-0000-000000000018",
+      "00000000-0000-0000-0000-000000000019"
+    ],
+    "ExtendedProperties": [
+      {
+        "Name": "Source",
+        "Value": "GraphApi"
+      }
+    ],
+    "Id": "00000000-0000-0000-0000-000000000027",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:01:30",
+    "Operation": "SearchViewed",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Phishing incident response - search 2000-01-01T22:59:48.760085+00:00",
+    "QueryId": "00000000-0000-0000-0000-000000000011",
+    "QueryText": "EXAMPLE-20000101-2257",
+    "PersonIds": [
+      "00000000-0000-0000-0000-000000000018",
+      "00000000-0000-0000-0000-000000000019"
+    ],
+    "ExtendedProperties": [
+      {
+        "Name": "Source",
+        "Value": "GraphApi"
+      }
+    ],
+    "Id": "00000000-0000-0000-0000-000000000028",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:01:17",
+    "Operation": "SearchViewed",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Phishing incident response - search 2000-01-01T22:59:48.760085+00:00",
+    "QueryId": "00000000-0000-0000-0000-000000000011",
+    "QueryText": "EXAMPLE-20000101-2257",
+    "PersonIds": [
+      "00000000-0000-0000-0000-000000000018",
+      "00000000-0000-0000-0000-000000000019"
+    ],
+    "ExtendedProperties": [
+      {
+        "Name": "Source",
+        "Value": "GraphApi"
+      }
+    ],
+    "Id": "00000000-0000-0000-0000-000000000029",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:01:42",
+    "Operation": "SearchViewed",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Phishing incident response - search 2000-01-01T22:59:48.760085+00:00",
+    "QueryId": "00000000-0000-0000-0000-000000000011",
+    "QueryText": "EXAMPLE-20000101-2257",
+    "PersonIds": [
+      "00000000-0000-0000-0000-000000000018",
+      "00000000-0000-0000-0000-000000000019"
+    ],
+    "ExtendedProperties": [
+      {
+        "Name": "Source",
+        "Value": "GraphApi"
+      }
+    ],
+    "Id": "00000000-0000-0000-0000-000000000030",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:01:55",
+    "Operation": "SearchViewed",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Phishing incident response - search 2000-01-01T22:59:48.760085+00:00",
+    "QueryId": "00000000-0000-0000-0000-000000000011",
+    "QueryText": "EXAMPLE-20000101-2257",
+    "PersonIds": [
+      "00000000-0000-0000-0000-000000000018",
+      "00000000-0000-0000-0000-000000000019"
+    ],
+    "ExtendedProperties": [
+      {
+        "Name": "Source",
+        "Value": "GraphApi"
+      }
+    ],
+    "Id": "00000000-0000-0000-0000-000000000031",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:02:20",
+    "Operation": "SearchViewed",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Phishing incident response - search 2000-01-01T22:59:48.760085+00:00",
+    "QueryId": "00000000-0000-0000-0000-000000000011",
+    "QueryText": "EXAMPLE-20000101-2257",
+    "PersonIds": [
+      "00000000-0000-0000-0000-000000000018",
+      "00000000-0000-0000-0000-000000000019"
+    ],
+    "ExtendedProperties": [
+      {
+        "Name": "Source",
+        "Value": "GraphApi"
+      }
+    ],
+    "Id": "00000000-0000-0000-0000-000000000032",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:02:32",
+    "Operation": "SearchViewed",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Phishing incident response - search 2000-01-01T22:59:48.760085+00:00",
+    "QueryId": "00000000-0000-0000-0000-000000000011",
+    "QueryText": "EXAMPLE-20000101-2257",
+    "PersonIds": [
+      "00000000-0000-0000-0000-000000000018",
+      "00000000-0000-0000-0000-000000000019"
+    ],
+    "ExtendedProperties": [
+      {
+        "Name": "Source",
+        "Value": "GraphApi"
+      }
+    ],
+    "Id": "00000000-0000-0000-0000-000000000033",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:02:07",
+    "Operation": "SearchViewed",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "QueryId": "00000000-0000-0000-0000-000000000011",
+    "Id": "00000000-0000-0000-0000-000000000034",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:03:50",
+    "Operation": "QueryDeleted",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CreationTime": "2000-01-01T23:04:10",
+    "Id": "00000000-0000-0000-0000-000000000035",
+    "Operation": "RunAntiVirusScan",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 110,
+    "UserKey": "AAD_AppName_example-app",
+    "UserType": 5,
+    "Workload": "MicrosoftDefenderForEndpoint",
+    "UserId": "AAD_AppName_example-app",
+    "ClientIP": "192.0.2.1",
+    "ActorContextId": null,
+    "AppAccessContext": {
+      "ClientAppId": "AAD_AppName_example-app",
+      "ClientAppName": "AAD_AppName_example-app"
+    },
+    "DeviceId": "d9233d1266070deec0798d8d182f862deb7556bd",
+    "DeviceName": "WIN-LA4M98J7VSJ",
+    "DeviceGroup": null,
+    "ActionComment": "FortiSOAR scenario D: quick antivirus scan for Defender incident 1 (analyst decision)",
+    "ActionScope": "Quick"
+  },
+  {
+    "CreationTime": "2000-01-01T23:02:26",
+    "Id": "00000000-0000-0000-0000-000000000036",
+    "Operation": "AlertTriggered",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 40,
+    "ResultStatus": "Succeeded",
+    "UserKey": "SecurityComplianceAlerts",
+    "UserType": 4,
+    "Version": 1,
+    "Workload": "SecurityComplianceCenter",
+    "ObjectId": "00000000-0000-0000-0000-000000000037",
+    "UserId": "SecurityComplianceAlerts",
+    "AlertId": "00000000-0000-0000-0000-000000000037",
+    "AlertLinks": [
+      {
+        "AlertLinkHref": ""
+      }
+    ],
+    "AlertType": "System",
+    "Category": "ThreatManagement",
+    "Comments": "New alert",
+    "Data": "{\"f3u\":\"example-app\",\"ts\":\"2000-01-01T23:01:00.0000000Z\",\"te\":\"2000-01-01T23:02:00.0000000Z\",\"op\":\"eDiscoverySearchStartedOrExported\",\"wl\":\"SecurityComplianceCenter\",\"tid\":\"00000000-0000-0000-0000-000000000001\",\"tdc\":\"1\",\"reid\":\"00000000-0000-0000-0000-000000000026\",\"rtp\":24,\"wsrt\":\"2000-01-01T23:02:14\",\"mdt\":\"Audit\",\"rid\":\"00000000-0000-0000-0000-000000000038\",\"cid\":\"00000000-0000-0000-0000-000000000039\",\"ad\":\"The alert is triggered when users start content searches or eDiscovery searches or when search results are downloaded or exported -V1.0.0.1\",\"lon\":\"eDiscoverySearchStartedOrExported\",\"an\":\"eDiscovery search started or exported\",\"sev\":\"Informational\"}",
+    "Name": "eDiscovery search started or exported",
+    "PolicyId": "00000000-0000-0000-0000-000000000039",
+    "Severity": "Informational",
+    "Source": "Office 365 Security & Compliance",
+    "Status": "Active"
+  },
+  {
+    "CreationTime": "2000-01-01T23:02:26",
+    "Id": "00000000-0000-0000-0000-000000000040",
+    "Operation": "AlertEntityGenerated",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 40,
+    "ResultStatus": "Succeeded",
+    "UserKey": "SecurityComplianceAlerts",
+    "UserType": 4,
+    "Version": 1,
+    "Workload": "SecurityComplianceCenter",
+    "ObjectId": "example-app",
+    "UserId": "SecurityComplianceAlerts",
+    "AlertEntityId": "example-app",
+    "AlertId": "00000000-0000-0000-0000-000000000037",
+    "AlertLinks": [
+      {
+        "AlertLinkHref": ""
+      }
+    ],
+    "AlertType": "System",
+    "Category": "ThreatManagement",
+    "Comments": "New alert",
+    "Data": "{\"etype\":\"User\",\"eid\":\"example-app\",\"tid\":\"00000000-0000-0000-0000-000000000001\",\"ts\":\"2000-01-01T23:01:00.0000000Z\",\"te\":\"2000-01-01T23:01:00.0000000Z\",\"op\":\"eDiscoverySearchStartedOrExported\",\"tdc\":\"1\",\"suid\":\"example-app\",\"ut\":\"Regular\",\"ssic\":\"0\",\"lon\":\"eDiscoverySearchStartedOrExported\"}",
+    "EntityType": "User",
+    "Name": "eDiscovery search started or exported",
+    "PolicyId": "00000000-0000-0000-0000-000000000039",
+    "Severity": "Informational",
+    "Source": "Office 365 Security & Compliance",
+    "Status": "Active"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Phishing incident response - search 2000-01-01T23:04:23.359479+00:00",
+    "QueryId": "00000000-0000-0000-0000-000000000041",
+    "QueryText": "EXAMPLE-20000101-2257",
+    "PersonIds": [
+      "00000000-0000-0000-0000-000000000018",
+      "00000000-0000-0000-0000-000000000019"
+    ],
+    "ExtendedProperties": [
+      {
+        "Name": "Source",
+        "Value": "GraphApi"
+      }
+    ],
+    "Id": "00000000-0000-0000-0000-000000000042",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:04:49",
+    "Operation": "SearchViewed",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Phishing incident response - search 2000-01-01T23:04:23.359479+00:00",
+    "QueryId": "00000000-0000-0000-0000-000000000041",
+    "QueryText": "EXAMPLE-20000101-2257",
+    "PersonIds": [
+      "d3cd8055c15747c6a66e25440d8eba48",
+      "fab7973737aa4150ad6709a82871d956"
+    ],
+    "Sources": [],
+    "NonCustodianSourceIds": [],
+    "Id": "00000000-0000-0000-0000-000000000043",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:04:47",
+    "Operation": "QueryCreated",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Alicia Archer",
+    "CustodianId": "d3cd8055c15747c6a66e25440d8eba48",
+    "ContactEmail": "user2@example.test",
+    "ExtendedProperties": [
+      {
+        "Name": "Source",
+        "Value": "GraphApi"
+      }
+    ],
+    "Id": "00000000-0000-0000-0000-000000000044",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:04:29",
+    "Operation": "CustodianViewed",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Cara Chen",
+    "CustodianId": "fab7973737aa4150ad6709a82871d956",
+    "ContactEmail": "user1@example.test",
+    "ExtendedProperties": [
+      {
+        "Name": "Source",
+        "Value": "GraphApi"
+      }
+    ],
+    "Id": "00000000-0000-0000-0000-000000000045",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:04:29",
+    "Operation": "CustodianViewed",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "ExtendedProperties": [
+      {
+        "Name": "SearchIds",
+        "Value": "00000000-0000-0000-0000-000000000041"
+      },
+      {
+        "Name": "ActionId",
+        "Value": "2cca31d64d114840bd3cffe2b8bc0f02"
+      },
+      {
+        "Name": "JobType",
+        "Value": "StartEstimateJob"
+      }
+    ],
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Phishing incident response - search 2000-01-01T23:04:23.359479+00:00",
+    "QueryId": "00000000-0000-0000-0000-000000000041",
+    "QueryText": "EXAMPLE-20000101-2257",
+    "Id": "00000000-0000-0000-0000-000000000046",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:04:57",
+    "Operation": "SearchStarted",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "ObjectId": "Phishing incident response - search 2000-01-01T23:04:23.359479+00:00",
+    "UserId": "example-app"
+  },
+  {
+    "CreationTime": "2000-01-01T23:05:09",
+    "Id": "00000000-0000-0000-0000-000000000047",
+    "Operation": "AddCommentToIncident",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 232,
+    "UserKey": "",
+    "UserType": 5,
+    "Workload": "Microsoft365Defender",
+    "UserId": "",
+    "ClientIP": "::ffff:192.0.2.3",
+    "ActorContextId": null,
+    "AppAccessContext": {
+      "ClientAppId": null,
+      "ClientAppName": null
+    },
+    "IncidentId": 1,
+    "AssignedTo": null,
+    "Status": null,
+    "Comment": "FortiSOAR endpoint response: analyst reviewed WIN-LA4M98J7VSJ and chose no action.",
+    "Requestor": null,
+    "IncidentTags": null,
+    "Classification": null,
+    "Severity": null,
+    "ResolvingComment": null
+  },
+  {
+    "CreationTime": "2000-01-01T23:04:31",
+    "Id": "00000000-0000-0000-0000-000000000048",
+    "Operation": "AddCommentToIncident",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 232,
+    "UserKey": "",
+    "UserType": 5,
+    "Workload": "Microsoft365Defender",
+    "UserId": "",
+    "ClientIP": "::ffff:192.0.2.4",
+    "ActorContextId": null,
+    "AppAccessContext": {
+      "ClientAppId": null,
+      "ClientAppName": null
+    },
+    "IncidentId": 1,
+    "AssignedTo": null,
+    "Status": null,
+    "Comment": "FortiSOAR endpoint response on WIN-LA4M98J7VSJ: av_scan finished Succeeded (machine action 00000000-0000-0000-0000-000000000049).",
+    "Requestor": null,
+    "IncidentTags": null,
+    "Classification": null,
+    "Severity": null,
+    "ResolvingComment": null
+  },
+  {
+    "CreationTime": "2000-01-01T23:04:31",
+    "Id": "00000000-0000-0000-0000-000000000050",
+    "Operation": "UnAssignUserFromIncident",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 232,
+    "UserKey": "",
+    "UserType": 5,
+    "Workload": "Microsoft365Defender",
+    "UserId": "",
+    "ClientIP": "::ffff:192.0.2.4",
+    "ActorContextId": null,
+    "AppAccessContext": {
+      "ClientAppId": null,
+      "ClientAppName": null
+    },
+    "IncidentId": 1,
+    "AssignedTo": null,
+    "Status": null,
+    "Comment": null,
+    "Requestor": null,
+    "IncidentTags": null,
+    "Classification": null,
+    "Severity": null,
+    "ResolvingComment": null
+  },
+  {
+    "CreationTime": "2000-01-01T23:04:31",
+    "Id": "00000000-0000-0000-0000-000000000051",
+    "Operation": "AddTagsToIncident",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 232,
+    "UserKey": "",
+    "UserType": 5,
+    "Workload": "Microsoft365Defender",
+    "UserId": "",
+    "ClientIP": "::ffff:192.0.2.4",
+    "ActorContextId": null,
+    "AppAccessContext": {
+      "ClientAppId": null,
+      "ClientAppName": null
+    },
+    "IncidentId": 1,
+    "AssignedTo": null,
+    "Status": null,
+    "Comment": null,
+    "Requestor": null,
+    "IncidentTags": "fortisoar-endpoint-response",
+    "Classification": null,
+    "Severity": null,
+    "ResolvingComment": null
+  },
+  {
+    "CreationTime": "2000-01-01T23:04:31",
+    "Id": "00000000-0000-0000-0000-000000000052",
+    "Operation": "UpdateIncidentStatus",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "RecordType": 232,
+    "UserKey": "",
+    "UserType": 5,
+    "Workload": "Microsoft365Defender",
+    "UserId": "",
+    "ClientIP": "::ffff:192.0.2.4",
+    "ActorContextId": null,
+    "AppAccessContext": {
+      "ClientAppId": null,
+      "ClientAppName": null
+    },
+    "IncidentId": 1,
+    "AssignedTo": null,
+    "Status": "InProgress",
+    "Comment": null,
+    "Requestor": null,
+    "IncidentTags": null,
+    "Classification": null,
+    "Severity": null,
+    "ResolvingComment": null
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Phishing incident response - search 2000-01-01T23:04:23.359479+00:00",
+    "QueryId": "00000000-0000-0000-0000-000000000041",
+    "QueryText": "EXAMPLE-20000101-2257",
+    "PersonIds": [
+      "00000000-0000-0000-0000-000000000018",
+      "00000000-0000-0000-0000-000000000019"
+    ],
+    "ExtendedProperties": [
+      {
+        "Name": "Source",
+        "Value": "GraphApi"
+      }
+    ],
+    "Id": "00000000-0000-0000-0000-000000000053",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:05:12",
+    "Operation": "SearchViewed",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Phishing incident response - search 2000-01-01T23:04:23.359479+00:00",
+    "QueryId": "00000000-0000-0000-0000-000000000041",
+    "QueryText": "EXAMPLE-20000101-2257",
+    "PersonIds": [
+      "00000000-0000-0000-0000-000000000018",
+      "00000000-0000-0000-0000-000000000019"
+    ],
+    "ExtendedProperties": [
+      {
+        "Name": "Source",
+        "Value": "GraphApi"
+      }
+    ],
+    "Id": "00000000-0000-0000-0000-000000000054",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:05:37",
+    "Operation": "SearchViewed",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Phishing incident response - search 2000-01-01T23:04:23.359479+00:00",
+    "QueryId": "00000000-0000-0000-0000-000000000041",
+    "QueryText": "EXAMPLE-20000101-2257",
+    "PersonIds": [
+      "00000000-0000-0000-0000-000000000018",
+      "00000000-0000-0000-0000-000000000019"
+    ],
+    "ExtendedProperties": [
+      {
+        "Name": "Source",
+        "Value": "GraphApi"
+      }
+    ],
+    "Id": "00000000-0000-0000-0000-000000000055",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:05:50",
+    "Operation": "SearchViewed",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  },
+  {
+    "CaseId": "00000000-0000-0000-0000-000000000010",
+    "Name": "Phishing incident response - search 2000-01-01T23:04:23.359479+00:00",
+    "QueryId": "00000000-0000-0000-0000-000000000041",
+    "QueryText": "EXAMPLE-20000101-2257",
+    "PersonIds": [
+      "00000000-0000-0000-0000-000000000018",
+      "00000000-0000-0000-0000-000000000019"
+    ],
+    "ExtendedProperties": [
+      {
+        "Name": "Source",
+        "Value": "GraphApi"
+      }
+    ],
+    "Id": "00000000-0000-0000-0000-000000000056",
+    "RecordType": 24,
+    "CreationTime": "2000-01-01T23:05:24",
+    "Operation": "SearchViewed",
+    "OrganizationId": "00000000-0000-0000-0000-000000000001",
+    "UserType": 0,
+    "UserKey": "00000000-0000-0000-0000-000000000013",
+    "Workload": "SecurityComplianceCenter",
+    "Scope": 0,
+    "UserId": "example-app"
+  }
+]

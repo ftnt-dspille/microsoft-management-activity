@@ -1,0 +1,133 @@
+# Management Activity use-case playbooks (lab).
+#
+# Build with `python3 playbooks/build.py`; do not hand-edit playbooks.json.
+#
+# Delivery: the start step declares module + inputVariables, so values arrive as
+# vars.input.params.<name> when run with top-level body keys (pyfsr run_and_wait(env={...})).
+# Every connector step carries mock_result, the operation's real output shape
+# (tests/test_playbooks.py validates each one against typed/microsoft_management_activity.py).
+#
+# Audit content types: SharePoint sharing is in Audit.SharePoint and mailbox rule changes
+# are in Audit.Exchange. Audit.General does not carry those workloads, so this playbook
+# reads both feeds.
+#
+# connectors: microsoft-management-activity (config: M365 Lab Management Activity)
+
+collection: SOC Use Cases - Microsoft Management Activity (lab)
+description: >-
+  Audit-driven detections over the Office 365 Management Activity feed: pull the
+  SharePoint and Exchange audit records since a time and raise one alert when they
+  include suspicious sharing or mailbox rule events.
+visible: true
+tags:
+  - microsoft-management-activity
+  - Microsoft
+  - use-case
+playbooks:
+
+# ---------------------------------------------------------------------------
+# UC-A Suspicious sharing and mailbox rule events -> alert
+# ---------------------------------------------------------------------------
+- name: "Audit - Suspicious sharing and mailbox rule events"
+  description: >-
+    Pull the Audit.SharePoint and Audit.Exchange records since a time (each paged in
+    24-hour windows). Keep the records whose operation creates or extends access
+    (SharingSet, AnonymousLinkCreated, SecureLinkCreated, SharingInvitationCreated) or
+    changes a mailbox rule (New-InboxRule, Set-InboxRule, UpdateInboxRules). When any
+    remain, log one alert with the operations and the actors. A clean window ends
+    without an alert.
+  is_active: false
+  parameters:
+    since: string
+  steps:
+  - name: Start
+    type: start
+    module: alerts
+    requires_record: false
+    button_label: Audit - Suspicious sharing and rule events
+    inputVariables:
+      - {name: since}
+    next: Pull SharePoint Events
+
+  - name: Pull SharePoint Events
+    type: connector
+    connector: microsoft-management-activity
+    operation: pull_audit_events
+    config: ''
+    params:
+      content_type: Audit.SharePoint
+      since: "{{ vars.input.params.since }}"
+      limit: 5000
+    mock_result:
+      data:
+        content_type: Audit.SharePoint
+        records:
+          - CreationTime: "2000-01-01T22:26:50"
+            Id: 0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d
+            Operation: SharingSet
+            RecordType: 4
+            UserId: analyst@contoso.example
+            Workload: SharePoint
+            ObjectId: https://contoso.sharepoint.example/sites/lab/Shared%20Documents/report.docx
+        count: 1
+        blobs_fetched: 1
+        windows: 1
+        window_start: "2000-01-01T16:00:00"
+        window_end: "2000-01-01T22:31:02"
+        truncated: false
+    next: Pull Exchange Events
+
+  - name: Pull Exchange Events
+    type: connector
+    connector: microsoft-management-activity
+    operation: pull_audit_events
+    config: ''
+    params:
+      content_type: Audit.Exchange
+      since: "{{ vars.input.params.since }}"
+      limit: 5000
+    mock_result:
+      data:
+        content_type: Audit.Exchange
+        records:
+          - CreationTime: "2000-01-01T22:40:11"
+            Id: 1b2c3d4e-5f6a-4b7c-9d8e-0f1a2b3c4d5e
+            Operation: New-InboxRule
+            RecordType: 1
+            UserId: analyst@contoso.example
+            Workload: Exchange
+            ObjectId: analyst@contoso.example
+        count: 1
+        blobs_fetched: 1
+        windows: 1
+        window_start: "2000-01-01T16:00:00"
+        window_end: "2000-01-01T22:41:00"
+        truncated: false
+    next: Find Suspicious Events
+
+  - name: Find Suspicious Events
+    type: set_variable
+    vars:
+      suspicious_count: "{{ (vars.steps.Pull_SharePoint_Events.data.records + vars.steps.Pull_Exchange_Events.data.records) | selectattr('Operation', 'in', ['SharingSet', 'AnonymousLinkCreated', 'SecureLinkCreated', 'SharingInvitationCreated', 'New-InboxRule', 'Set-InboxRule', 'UpdateInboxRules']) | list | length }}"
+      suspicious_ops: "{{ (vars.steps.Pull_SharePoint_Events.data.records + vars.steps.Pull_Exchange_Events.data.records) | selectattr('Operation', 'in', ['SharingSet', 'AnonymousLinkCreated', 'SecureLinkCreated', 'SharingInvitationCreated', 'New-InboxRule', 'Set-InboxRule', 'UpdateInboxRules']) | map(attribute='Operation') | unique | join(', ') }}"
+      suspicious_actors: "{{ (vars.steps.Pull_SharePoint_Events.data.records + vars.steps.Pull_Exchange_Events.data.records) | selectattr('Operation', 'in', ['SharingSet', 'AnonymousLinkCreated', 'SecureLinkCreated', 'SharingInvitationCreated', 'New-InboxRule', 'Set-InboxRule', 'UpdateInboxRules']) | map(attribute='UserId') | unique | join(', ') }}"
+    next: Any Suspicious
+
+  - name: Any Suspicious
+    type: decision
+    conditions:
+      - display: suspicious events found
+        when: "{{ vars.suspicious_count | int > 0 }}"
+        next: Log Suspicious Events
+    default: End
+
+  - name: Log Suspicious Events
+    type: create_record
+    module: alerts
+    fields:
+      name: "Suspicious sharing or mailbox rule activity since {{ vars.input.params.since }}"
+      description: "{{ vars.suspicious_count }} suspicious audit events since {{ vars.input.params.since }}. Operations: {{ vars.suspicious_ops }}. Actors: {{ vars.suspicious_actors }}. Review the SharePoint and Exchange audit records for these actors before any remediation."
+    next: End
+
+  - name: End
+    type: end

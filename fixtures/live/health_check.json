@@ -1,0 +1,10 @@
+{
+  "status": "ok",
+  "subscription_count": 4,
+  "enabled_content_types": [
+    "Audit.AzureActiveDirectory",
+    "Audit.Exchange",
+    "Audit.General",
+    "Audit.SharePoint"
+  ]
+}

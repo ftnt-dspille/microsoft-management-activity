@@ -33,10 +33,14 @@ FIXTURE_OPERATIONS = {
 UNMAPPED_FIXTURES = {"error_af20022.json"}
 
 EXPECTED_OPERATIONS = {
+    "health_check",
     "list_subscriptions",
     "start_subscription",
+    "stop_subscription",
     "list_content",
     "get_content",
+    "pull_audit_events",
+    "execute_api_request",
 }
 
 

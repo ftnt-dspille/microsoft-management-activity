@@ -1,0 +1,8 @@
+{
+  "operation": "list_content",
+  "params": {
+    "content_type": "DLP.All",
+    "limit": 5
+  },
+  "error": "Management Activity HTTP 401 AF10001: The permission set () sent in the request does not include the expected permission.  Connector :: microsoft-management-activityV1.0.1"
+}

@@ -1,0 +1,313 @@
+{
+  "type": "workflow_collections",
+  "macros": [],
+  "exported_tags": [
+    "Microsoft",
+    "microsoft-management-activity",
+    "use-case"
+  ],
+  "data": [
+    {
+      "@type": "WorkflowCollection",
+      "name": "SOC Use Cases - Microsoft Management Activity (lab)",
+      "description": "Audit-driven detections over the Office 365 Management Activity feed: pull the SharePoint and Exchange audit records since a time and raise one alert when they include suspicious sharing or mailbox rule events.",
+      "visible": true,
+      "image": null,
+      "uuid": "db24c09a-2ca4-5e5f-aa14-a1a37f0d563b",
+      "recordTags": [
+        "microsoft-management-activity",
+        "Microsoft",
+        "use-case"
+      ],
+      "workflows": [
+        {
+          "@type": "Workflow",
+          "name": "Audit - Suspicious sharing and mailbox rule events",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Pull the Audit.SharePoint and Audit.Exchange records since a time (each paged in 24-hour windows). Keep the records whose operation creates or extends access (SharingSet, AnonymousLinkCreated, SecureLinkCreated, SharingInvitationCreated) or changes a mailbox rule (New-InboxRule, Set-InboxRule, UpdateInboxRules). When any remain, log one alert with the operations and the actors. A clean window ends without an alert.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "since"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795800495,
+          "collection": "/api/3/workflow_collections/db24c09a-2ca4-5e5f-aa14-a1a37f0d563b",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/c406fb2a-dbcb-5f4a-9a24-6684242b9bb6",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "since"
+                  }
+                ],
+                "title": "Audit - Suspicious sharing and rule events",
+                "resources": [
+                  "alerts"
+                ],
+                "route": "488a7c66-78a0-5b0e-975c-5d1653e7f467",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "since": "{{vars.request.data[\"since\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "alerts": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "c406fb2a-dbcb-5f4a-9a24-6684242b9bb6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Pull SharePoint Events",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-management-activity",
+                "operation": "pull_audit_events",
+                "config": "01272bdf-81a3-4c30-86c8-cd1e74f8b747",
+                "params": {
+                  "content_type": "Audit.SharePoint",
+                  "since": "{{ vars.input.params.since }}",
+                  "limit": 5000
+                },
+                "mock_result": "{\n  \"data\": {\n    \"content_type\": \"Audit.SharePoint\",\n    \"records\": [\n      {\n        \"CreationTime\": \"2000-01-01T22:26:50\",\n        \"Id\": \"0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d\",\n        \"Operation\": \"SharingSet\",\n        \"RecordType\": 4,\n        \"UserId\": \"analyst@contoso.example\",\n        \"Workload\": \"SharePoint\",\n        \"ObjectId\": \"https://contoso.sharepoint.example/sites/lab/Shared%20Documents/report.docx\"\n      }\n    ],\n    \"count\": 1,\n    \"blobs_fetched\": 1,\n    \"windows\": 1,\n    \"window_start\": \"2000-01-01T16:00:00\",\n    \"window_end\": \"2000-01-01T22:31:02\",\n    \"truncated\": false\n  }\n}",
+                "version": "1.0.1",
+                "name": "Microsoft Management Activity",
+                "operationTitle": "Pull Audit Events Since",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "8f0002d4-a29d-5aa9-9ae4-f3b6f37ed0ba"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Pull Exchange Events",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-management-activity",
+                "operation": "pull_audit_events",
+                "config": "01272bdf-81a3-4c30-86c8-cd1e74f8b747",
+                "params": {
+                  "content_type": "Audit.Exchange",
+                  "since": "{{ vars.input.params.since }}",
+                  "limit": 5000
+                },
+                "mock_result": "{\n  \"data\": {\n    \"content_type\": \"Audit.Exchange\",\n    \"records\": [\n      {\n        \"CreationTime\": \"2000-01-01T22:40:11\",\n        \"Id\": \"1b2c3d4e-5f6a-4b7c-9d8e-0f1a2b3c4d5e\",\n        \"Operation\": \"New-InboxRule\",\n        \"RecordType\": 1,\n        \"UserId\": \"analyst@contoso.example\",\n        \"Workload\": \"Exchange\",\n        \"ObjectId\": \"analyst@contoso.example\"\n      }\n    ],\n    \"count\": 1,\n    \"blobs_fetched\": 1,\n    \"windows\": 1,\n    \"window_start\": \"2000-01-01T16:00:00\",\n    \"window_end\": \"2000-01-01T22:41:00\",\n    \"truncated\": false\n  }\n}",
+                "version": "1.0.1",
+                "name": "Microsoft Management Activity",
+                "operationTitle": "Pull Audit Events Since",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "b69a1b7f-3e64-5a5a-b95c-f416ae7c7fc6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Find Suspicious Events",
+              "description": null,
+              "arguments": {
+                "suspicious_count": "{{ (vars.steps.Pull_SharePoint_Events.data.records + vars.steps.Pull_Exchange_Events.data.records) | selectattr('Operation', 'in', ['SharingSet', 'AnonymousLinkCreated', 'SecureLinkCreated', 'SharingInvitationCreated', 'New-InboxRule', 'Set-InboxRule', 'UpdateInboxRules']) | list | length }}",
+                "suspicious_ops": "{{ (vars.steps.Pull_SharePoint_Events.data.records + vars.steps.Pull_Exchange_Events.data.records) | selectattr('Operation', 'in', ['SharingSet', 'AnonymousLinkCreated', 'SecureLinkCreated', 'SharingInvitationCreated', 'New-InboxRule', 'Set-InboxRule', 'UpdateInboxRules']) | map(attribute='Operation') | unique | join(', ') }}",
+                "suspicious_actors": "{{ (vars.steps.Pull_SharePoint_Events.data.records + vars.steps.Pull_Exchange_Events.data.records) | selectattr('Operation', 'in', ['SharingSet', 'AnonymousLinkCreated', 'SecureLinkCreated', 'SharingInvitationCreated', 'New-InboxRule', 'Set-InboxRule', 'UpdateInboxRules']) | map(attribute='UserId') | unique | join(', ') }}"
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "882a1976-1c8c-5874-964a-38f412cfd88c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Any Suspicious",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "suspicious events found",
+                    "condition": "{{ vars.suspicious_count | int > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/ac946cd6-bfc0-52f3-970e-69c0b760b643",
+                    "step_name": "Log Suspicious Events"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/c6c5aa78-c53d-5128-96db-4ee70003f235",
+                    "step_name": "End"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "5724c0bf-726d-576f-aeac-74bc6a6daee6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Log Suspicious Events",
+              "description": null,
+              "arguments": {
+                "resource": {
+                  "name": "Suspicious sharing or mailbox rule activity since {{ vars.input.params.since }}",
+                  "description": "{{ vars.suspicious_count }} suspicious audit events since {{ vars.input.params.since }}. Operations: {{ vars.suspicious_ops }}. Actors: {{ vars.suspicious_actors }}. Review the SharePoint and Exchange audit records for these actors before any remediation."
+                },
+                "collection": "/api/3/alerts"
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/2597053c-e718-44b4-8394-4d40fe26d357",
+              "group": null,
+              "uuid": "ac946cd6-bfc0-52f3-970e-69c0b760b643"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "c6c5aa78-c53d-5128-96db-4ee70003f235"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Pull SharePoint Events",
+              "targetStep": "/api/3/workflow_steps/8f0002d4-a29d-5aa9-9ae4-f3b6f37ed0ba",
+              "sourceStep": "/api/3/workflow_steps/c406fb2a-dbcb-5f4a-9a24-6684242b9bb6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "15831569-55c3-59b5-a133-8b190d0aa5e2"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Pull SharePoint Events -> Pull Exchange Events",
+              "targetStep": "/api/3/workflow_steps/b69a1b7f-3e64-5a5a-b95c-f416ae7c7fc6",
+              "sourceStep": "/api/3/workflow_steps/8f0002d4-a29d-5aa9-9ae4-f3b6f37ed0ba",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6d6128c3-4e35-52a9-b726-ab9dc9edcb5a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Pull Exchange Events -> Find Suspicious Events",
+              "targetStep": "/api/3/workflow_steps/882a1976-1c8c-5874-964a-38f412cfd88c",
+              "sourceStep": "/api/3/workflow_steps/b69a1b7f-3e64-5a5a-b95c-f416ae7c7fc6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9c1ed430-f9fd-5cbf-8614-8d6ec6ceba2d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Find Suspicious Events -> Any Suspicious",
+              "targetStep": "/api/3/workflow_steps/5724c0bf-726d-576f-aeac-74bc6a6daee6",
+              "sourceStep": "/api/3/workflow_steps/882a1976-1c8c-5874-964a-38f412cfd88c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7b6a3c82-0ae4-54d9-91e2-b3ab2e565c08"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Any Suspicious -> Log Suspicious Events",
+              "targetStep": "/api/3/workflow_steps/ac946cd6-bfc0-52f3-970e-69c0b760b643",
+              "sourceStep": "/api/3/workflow_steps/5724c0bf-726d-576f-aeac-74bc6a6daee6",
+              "label": "suspicious events found",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "980978b1-0de4-5bc4-925a-714370728d37"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Any Suspicious -> End",
+              "targetStep": "/api/3/workflow_steps/c6c5aa78-c53d-5128-96db-4ee70003f235",
+              "sourceStep": "/api/3/workflow_steps/5724c0bf-726d-576f-aeac-74bc6a6daee6",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "be338b16-d306-5b07-94fe-3f6f984869c7"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Log Suspicious Events -> End",
+              "targetStep": "/api/3/workflow_steps/c6c5aa78-c53d-5128-96db-4ee70003f235",
+              "sourceStep": "/api/3/workflow_steps/ac946cd6-bfc0-52f3-970e-69c0b760b643",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e47a4939-7ed2-583f-ad66-2f0651dc7749"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "401f3de8-5b08-50ed-95d0-9c0542f59b5d",
+          "owners": [],
+          "isPrivate": false
+        }
+      ]
+    }
+  ]
+}

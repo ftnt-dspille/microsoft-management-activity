@@ -1,0 +1,364 @@
+{
+  "name": "microsoft-management-activity",
+  "label": "Microsoft Management Activity",
+  "version": "1.0.1",
+  "description": "Microsoft 365 audit log (Office 365 Management Activity API) on manage.office.com. Enable and disable audit subscriptions, list the content blobs of a content type for a window, fetch the audit records of a blob, and pull audit events since a time with a resume cursor. Use it for audit-driven detections (SharePoint sharing, mailbox rules, Entra sign-ins and admin actions). Application-only (client credentials): the app needs ActivityFeed.Read with admin consent, and the audit subscriptions must be enabled for the tenant.",
+  "publisher": "Fortinet",
+  "cs_approved": false,
+  "cs_compatible": true,
+  "category": "Monitoring",
+  "icon_small_name": "small.png",
+  "icon_large_name": "large.png",
+  "operations": [
+    {
+      "operation": "health_check",
+      "title": "Health Check",
+      "description": "Acquire a token and read the subscription list.",
+      "enabled": true,
+      "annotation": "health_check",
+      "category": "health_check",
+      "parameters": [],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "description": "string"
+          },
+          "subscription_count": {
+            "description": "integer"
+          },
+          "enabled_content_types": {
+            "description": "array of strings"
+          }
+        }
+      }
+    },
+    {
+      "operation": "list_subscriptions",
+      "title": "List Subscriptions",
+      "description": "List the audit subscriptions of the tenant and their status.",
+      "enabled": true,
+      "annotation": "list_subscriptions",
+      "category": "investigation",
+      "parameters": [],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "description": "array of subscriptions"
+          }
+        }
+      }
+    },
+    {
+      "operation": "start_subscription",
+      "title": "Start Subscription",
+      "description": "Enable an audit subscription for a content type (throttled: 15 minutes between starts).",
+      "enabled": true,
+      "annotation": "start_subscription",
+      "category": "remediation",
+      "parameters": [
+        {
+          "title": "Content Type",
+          "type": "text",
+          "name": "content_type",
+          "required": true,
+          "placeholder": "Audit.General",
+          "description": "Audit content type: Audit.General, Audit.AzureActiveDirectory, Audit.Exchange, Audit.SharePoint, or DLP.All. The subscription must be enabled."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "contentType": {
+            "description": "string"
+          },
+          "status": {
+            "description": "string"
+          },
+          "webhook": {
+            "description": "object or null"
+          }
+        }
+      }
+    },
+    {
+      "operation": "stop_subscription",
+      "title": "Stop Subscription",
+      "description": "Disable an audit subscription for a content type.",
+      "enabled": true,
+      "annotation": "stop_subscription",
+      "category": "remediation",
+      "parameters": [
+        {
+          "title": "Content Type",
+          "type": "text",
+          "name": "content_type",
+          "required": true,
+          "placeholder": "Audit.General",
+          "description": "Audit content type: Audit.General, Audit.AzureActiveDirectory, Audit.Exchange, Audit.SharePoint, or DLP.All. The subscription must be enabled."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "content_type": {
+            "description": "string"
+          },
+          "stopped": {
+            "description": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation": "list_content",
+      "title": "List Available Content",
+      "description": "List the content blobs of a content type for a window (follows paging), newest first as the API returns them.",
+      "enabled": true,
+      "annotation": "list_content",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Content Type",
+          "type": "text",
+          "name": "content_type",
+          "required": true,
+          "placeholder": "Audit.General",
+          "description": "Audit content type: Audit.General, Audit.AzureActiveDirectory, Audit.Exchange, Audit.SharePoint, or DLP.All. The subscription must be enabled."
+        },
+        {
+          "title": "Start Time",
+          "type": "text",
+          "name": "start_time",
+          "required": false,
+          "description": "(Optional) ISO 8601 UTC start of the window, at most 7 days back. Give with End Time; the window is at most 24 hours."
+        },
+        {
+          "title": "End Time",
+          "type": "text",
+          "name": "end_time",
+          "required": false,
+          "description": "(Optional) ISO 8601 UTC end of the window (after Start Time, at most 24 hours later)."
+        },
+        {
+          "title": "Limit",
+          "type": "integer",
+          "name": "limit",
+          "required": false,
+          "description": "(Optional) Stop after this many items. Default 1000, max 10000."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "description": "array of content blob list items"
+          },
+          "count": {
+            "description": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation": "get_content",
+      "title": "Get Content Blob",
+      "description": "Fetch one content blob by its contentUri and return its audit records.",
+      "enabled": true,
+      "annotation": "get_content",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Content URI",
+          "type": "text",
+          "name": "content_uri",
+          "required": true,
+          "description": "contentUri of a content blob from List Available Content (manage.office.com only)."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "description": "array of audit records"
+          },
+          "count": {
+            "description": "integer"
+          }
+        }
+      }
+    },
+    {
+      "operation": "pull_audit_events",
+      "title": "Pull Audit Events Since",
+      "description": "Walk the audit records of a content type from a time (in 24-hour windows) and return them with a cursor. Convenience over List Available Content and Get Content Blob.",
+      "enabled": true,
+      "annotation": "pull_audit_events",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Content Type",
+          "type": "text",
+          "name": "content_type",
+          "required": true,
+          "placeholder": "Audit.General",
+          "description": "Audit content type: Audit.General, Audit.AzureActiveDirectory, Audit.Exchange, Audit.SharePoint, or DLP.All. The subscription must be enabled."
+        },
+        {
+          "title": "Since",
+          "type": "text",
+          "name": "since",
+          "required": true,
+          "description": "ISO 8601 UTC time to pull from (at most 7 days back). Use the previous run's window_end to resume."
+        },
+        {
+          "title": "Until",
+          "type": "text",
+          "name": "until",
+          "required": false,
+          "description": "(Optional) ISO 8601 UTC end. Default: now."
+        },
+        {
+          "title": "Limit",
+          "type": "integer",
+          "name": "limit",
+          "required": false,
+          "description": "(Optional) Maximum records to return. Default 1000, max 10000."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "description": "array of audit records"
+          },
+          "count": {
+            "description": "integer"
+          },
+          "blobs_fetched": {
+            "description": "integer"
+          },
+          "windows": {
+            "description": "integer"
+          },
+          "window_start": {
+            "description": "string"
+          },
+          "window_end": {
+            "description": "string (resume cursor)"
+          },
+          "truncated": {
+            "description": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "operation": "execute_api_request",
+      "title": "Execute API Request",
+      "description": "Send a GET or POST to the Management Activity API (feed-relative path, or an absolute manage.office.com URL) and return the raw status, paging link and body.",
+      "enabled": true,
+      "annotation": "execute_api_request",
+      "category": "investigation",
+      "parameters": [
+        {
+          "title": "Method",
+          "type": "select",
+          "name": "method",
+          "required": false,
+          "options": [
+            "GET",
+            "POST"
+          ],
+          "description": "Default GET."
+        },
+        {
+          "title": "Path",
+          "type": "text",
+          "name": "path",
+          "required": true,
+          "placeholder": "/subscriptions/list",
+          "description": "Path under https://manage.office.com/api/v1.0/<tenant>/activity/feed, or an absolute manage.office.com URL."
+        },
+        {
+          "title": "Query",
+          "type": "text",
+          "name": "query",
+          "required": false,
+          "description": "(Optional) Query parameters as a JSON object."
+        },
+        {
+          "title": "Body",
+          "type": "text",
+          "name": "body",
+          "required": false,
+          "description": "(Optional) JSON body for a POST."
+        }
+      ],
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "description": "integer"
+          },
+          "next_page_uri": {
+            "description": "string"
+          },
+          "body": {
+            "description": "any"
+          }
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "fields": [
+      {
+        "name": "tenant_id",
+        "title": "Tenant ID",
+        "type": "text",
+        "required": true,
+        "placeholder": "e.g. contoso.onmicrosoft.com",
+        "description": "Microsoft Entra ID tenant (directory) ID or domain."
+      },
+      {
+        "name": "client_id",
+        "title": "Client ID",
+        "type": "text",
+        "required": true,
+        "description": "Application (client) ID of the Entra ID app registration (ActivityFeed.Read, admin consent)."
+      },
+      {
+        "name": "client_secret",
+        "title": "Client Secret",
+        "type": "password",
+        "required": true,
+        "description": "Client secret of the app registration (Certificates & secrets)."
+      },
+      {
+        "name": "publisher_identifier",
+        "title": "Publisher Identifier",
+        "type": "text",
+        "required": false,
+        "description": "(Optional) PublisherIdentifier sent with every call (a dedicated quota per publisher). Default: the tenant ID."
+      },
+      {
+        "name": "verify_ssl",
+        "title": "Verify SSL",
+        "type": "checkbox",
+        "required": false,
+        "value": true,
+        "description": "Specifies whether SSL certificates are to be verified."
+      },
+      {
+        "name": "timeout",
+        "title": "Timeout (seconds)",
+        "type": "integer",
+        "required": false,
+        "value": 60,
+        "description": "Timeout for each request."
+      }
+    ]
+  }
+}

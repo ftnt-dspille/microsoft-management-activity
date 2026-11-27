@@ -41,12 +41,16 @@ def _load(name: str) -> Any:
 # --- registry completeness ----------------------------------------------------
 
 
-def test_operation_models_cover_the_read_surface() -> None:
+def test_operation_models_cover_every_connector_operation() -> None:
     assert set(m.OPERATION_MODELS) == {
+        "health_check",
         "list_subscriptions",
         "start_subscription",
+        "stop_subscription",
         "list_content",
         "get_content",
+        "pull_audit_events",
+        "execute_api_request",
     }
 
 

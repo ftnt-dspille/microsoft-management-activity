@@ -1,0 +1,9 @@
+{
+  "operation": "list_content",
+  "params": {
+    "content_type": "Audit.General",
+    "start_time": "2000-01-01T11:10:14Z",
+    "end_time": "2000-01-01T17:10:14Z"
+  },
+  "error": "A content window may span at most 24 hours  Connector :: microsoft-management-activityV1.0.1"
+}

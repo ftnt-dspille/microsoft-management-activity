@@ -1,0 +1,8 @@
+{
+  "operation": "execute_api_request",
+  "params": {
+    "method": "GET",
+    "path": "https://contoso.example/x"
+  },
+  "error": "Refusing to call a host other than the Management Activity API (example.com)  Connector :: microsoft-management-activityV1.0.1"
+}
