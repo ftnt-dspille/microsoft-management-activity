@@ -1,7 +1,7 @@
 {
   "name": "microsoft-management-activity-v2",
   "label": "Microsoft Management Activity v2",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Microsoft 365 audit log (Office 365 Management Activity API) on manage.office.com. Enable and disable audit subscriptions, list the content blobs of a content type for a window, fetch the audit records of a blob, and pull audit events since a time with a resume cursor. Use it for audit-driven detections (SharePoint sharing, mailbox rules, Entra sign-ins and admin actions). Application-only (client credentials): the app needs ActivityFeed.Read with admin consent, and the audit subscriptions must be enabled for the tenant.",
   "publisher": "Fortinet",
   "cs_approved": false,
@@ -60,11 +60,19 @@
       "parameters": [
         {
           "title": "Content Type",
-          "type": "text",
+          "type": "select",
           "name": "content_type",
           "required": true,
-          "placeholder": "Audit.General",
-          "description": "Audit content type: Audit.General, Audit.AzureActiveDirectory, Audit.Exchange, Audit.SharePoint, or DLP.All. The subscription must be enabled."
+          "options": [
+            "Audit.General",
+            "Audit.AzureActiveDirectory",
+            "Audit.Exchange",
+            "Audit.SharePoint",
+            "DLP.All"
+          ],
+          "value": "Audit.General",
+          "tooltip": "The audit content type. The subscription for it must be enabled.",
+          "description": "Audit content type: Audit.General (Teams, OneDrive, Power Platform and other workloads), Audit.AzureActiveDirectory (Entra ID sign-ins and admin actions), Audit.Exchange, Audit.SharePoint, or DLP.All. The subscription must be enabled."
         }
       ],
       "output_schema": {
@@ -92,11 +100,19 @@
       "parameters": [
         {
           "title": "Content Type",
-          "type": "text",
+          "type": "select",
           "name": "content_type",
           "required": true,
-          "placeholder": "Audit.General",
-          "description": "Audit content type: Audit.General, Audit.AzureActiveDirectory, Audit.Exchange, Audit.SharePoint, or DLP.All. The subscription must be enabled."
+          "options": [
+            "Audit.General",
+            "Audit.AzureActiveDirectory",
+            "Audit.Exchange",
+            "Audit.SharePoint",
+            "DLP.All"
+          ],
+          "value": "Audit.General",
+          "tooltip": "The audit content type. The subscription for it must be enabled.",
+          "description": "Audit content type: Audit.General (Teams, OneDrive, Power Platform and other workloads), Audit.AzureActiveDirectory (Entra ID sign-ins and admin actions), Audit.Exchange, Audit.SharePoint, or DLP.All. The subscription must be enabled."
         }
       ],
       "output_schema": {
@@ -121,17 +137,27 @@
       "parameters": [
         {
           "title": "Content Type",
-          "type": "text",
+          "type": "select",
           "name": "content_type",
           "required": true,
-          "placeholder": "Audit.General",
-          "description": "Audit content type: Audit.General, Audit.AzureActiveDirectory, Audit.Exchange, Audit.SharePoint, or DLP.All. The subscription must be enabled."
+          "options": [
+            "Audit.General",
+            "Audit.AzureActiveDirectory",
+            "Audit.Exchange",
+            "Audit.SharePoint",
+            "DLP.All"
+          ],
+          "value": "Audit.General",
+          "tooltip": "The audit content type. The subscription for it must be enabled.",
+          "description": "Audit content type: Audit.General (Teams, OneDrive, Power Platform and other workloads), Audit.AzureActiveDirectory (Entra ID sign-ins and admin actions), Audit.Exchange, Audit.SharePoint, or DLP.All. The subscription must be enabled."
         },
         {
           "title": "Start Time",
           "type": "text",
           "name": "start_time",
           "required": false,
+          "placeholder": "2026-01-15T08:00:00Z",
+          "tooltip": "UTC, ISO 8601. Give it with End Time.",
           "description": "(Optional) ISO 8601 UTC start of the window, at most 7 days back. Give with End Time; the window is at most 24 hours."
         },
         {
@@ -139,6 +165,8 @@
           "type": "text",
           "name": "end_time",
           "required": false,
+          "placeholder": "2026-01-15T20:00:00Z",
+          "tooltip": "UTC, ISO 8601. After Start Time, at most 24 hours later.",
           "description": "(Optional) ISO 8601 UTC end of the window (after Start Time, at most 24 hours later)."
         },
         {
@@ -146,6 +174,8 @@
           "type": "integer",
           "name": "limit",
           "required": false,
+          "value": 1000,
+          "tooltip": "Stop after this many items (default 1000, max 10000).",
           "description": "(Optional) Stop after this many items. Default 1000, max 10000."
         }
       ],
@@ -174,6 +204,8 @@
           "type": "text",
           "name": "content_uri",
           "required": true,
+          "placeholder": "https://manage.office.com/api/v1.0/<tenant>/activity/feed/audit/<blob>",
+          "tooltip": "The contentUri of a blob from List Available Content.",
           "description": "contentUri of a content blob from List Available Content (manage.office.com only)."
         }
       ],
@@ -199,17 +231,27 @@
       "parameters": [
         {
           "title": "Content Type",
-          "type": "text",
+          "type": "select",
           "name": "content_type",
           "required": true,
-          "placeholder": "Audit.General",
-          "description": "Audit content type: Audit.General, Audit.AzureActiveDirectory, Audit.Exchange, Audit.SharePoint, or DLP.All. The subscription must be enabled."
+          "options": [
+            "Audit.General",
+            "Audit.AzureActiveDirectory",
+            "Audit.Exchange",
+            "Audit.SharePoint",
+            "DLP.All"
+          ],
+          "value": "Audit.General",
+          "tooltip": "The audit content type. The subscription for it must be enabled.",
+          "description": "Audit content type: Audit.General (Teams, OneDrive, Power Platform and other workloads), Audit.AzureActiveDirectory (Entra ID sign-ins and admin actions), Audit.Exchange, Audit.SharePoint, or DLP.All. The subscription must be enabled."
         },
         {
           "title": "Since",
           "type": "text",
           "name": "since",
           "required": true,
+          "placeholder": "2026-01-15T08:00:00Z",
+          "tooltip": "UTC, ISO 8601, at most 7 days back.",
           "description": "ISO 8601 UTC time to pull from (at most 7 days back). Use the previous run's window_end to resume."
         },
         {
@@ -217,6 +259,8 @@
           "type": "text",
           "name": "until",
           "required": false,
+          "placeholder": "Now",
+          "tooltip": "UTC, ISO 8601. Empty means now.",
           "description": "(Optional) ISO 8601 UTC end. Default: now."
         },
         {
@@ -224,6 +268,8 @@
           "type": "integer",
           "name": "limit",
           "required": false,
+          "value": 1000,
+          "tooltip": "Maximum records to return (default 1000, max 10000).",
           "description": "(Optional) Maximum records to return. Default 1000, max 10000."
         }
       ],

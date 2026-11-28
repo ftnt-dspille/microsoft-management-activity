@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 
 CFG = [
     {"name": "tenant_id", "title": "Tenant ID", "type": "text", "required": True,
@@ -28,14 +28,19 @@ CFG = [
      "description": "Timeout for each request."},
 ]
 
-CONTENT_TYPE = {"title": "Content Type", "type": "text", "name": "content_type", "required": True,
-                "placeholder": "Audit.General",
-                "description": "Audit content type: Audit.General, Audit.AzureActiveDirectory, Audit.Exchange, Audit.SharePoint, or DLP.All. The subscription must be enabled."}
+CONTENT_TYPE = {"title": "Content Type", "type": "select", "name": "content_type", "required": True,
+                "options": ["Audit.General", "Audit.AzureActiveDirectory", "Audit.Exchange", "Audit.SharePoint", "DLP.All"],
+                "value": "Audit.General",
+                "tooltip": "The audit content type. The subscription for it must be enabled.",
+                "description": "Audit content type: Audit.General (Teams, OneDrive, Power Platform and other workloads), Audit.AzureActiveDirectory (Entra ID sign-ins and admin actions), Audit.Exchange, Audit.SharePoint, or DLP.All. The subscription must be enabled."}
 START = {"title": "Start Time", "type": "text", "name": "start_time", "required": False,
+         "placeholder": "2026-01-15T08:00:00Z", "tooltip": "UTC, ISO 8601. Give it with End Time.",
          "description": "(Optional) ISO 8601 UTC start of the window, at most 7 days back. Give with End Time; the window is at most 24 hours."}
 END = {"title": "End Time", "type": "text", "name": "end_time", "required": False,
+       "placeholder": "2026-01-15T20:00:00Z", "tooltip": "UTC, ISO 8601. After Start Time, at most 24 hours later.",
        "description": "(Optional) ISO 8601 UTC end of the window (after Start Time, at most 24 hours later)."}
-LIMIT = {"title": "Limit", "type": "integer", "name": "limit", "required": False,
+LIMIT = {"title": "Limit", "type": "integer", "name": "limit", "required": False, "value": 1000,
+         "tooltip": "Stop after this many items (default 1000, max 10000).",
          "description": "(Optional) Stop after this many items. Default 1000, max 10000."}
 
 OPS = [
@@ -54,15 +59,20 @@ OPS = [
      {"items": "array of content blob list items", "count": "integer"}),
     ("get_content", "Get Content Blob", "Fetch one content blob by its contentUri and return its audit records.", "investigation",
      [{"title": "Content URI", "type": "text", "name": "content_uri", "required": True,
+       "placeholder": "https://manage.office.com/api/v1.0/<tenant>/activity/feed/audit/<blob>",
+       "tooltip": "The contentUri of a blob from List Available Content.",
        "description": "contentUri of a content blob from List Available Content (manage.office.com only)."}],
      {"items": "array of audit records", "count": "integer"}),
     ("pull_audit_events", "Pull Audit Events Since", "Walk the audit records of a content type from a time (in 24-hour windows) and return them with a cursor. Convenience over List Available Content and Get Content Blob.", "investigation",
      [CONTENT_TYPE,
       {"title": "Since", "type": "text", "name": "since", "required": True,
+       "placeholder": "2026-01-15T08:00:00Z", "tooltip": "UTC, ISO 8601, at most 7 days back.",
        "description": "ISO 8601 UTC time to pull from (at most 7 days back). Use the previous run's window_end to resume."},
       {"title": "Until", "type": "text", "name": "until", "required": False,
+       "placeholder": "Now", "tooltip": "UTC, ISO 8601. Empty means now.",
        "description": "(Optional) ISO 8601 UTC end. Default: now."},
-      {"title": "Limit", "type": "integer", "name": "limit", "required": False,
+      {"title": "Limit", "type": "integer", "name": "limit", "required": False, "value": 1000,
+       "tooltip": "Maximum records to return (default 1000, max 10000).",
        "description": "(Optional) Maximum records to return. Default 1000, max 10000."}],
      {"records": "array of audit records", "count": "integer", "blobs_fetched": "integer", "windows": "integer",
       "window_start": "string", "window_end": "string (resume cursor)", "truncated": "boolean"}),

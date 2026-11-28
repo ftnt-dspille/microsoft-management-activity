@@ -1,5 +1,10 @@
 # Microsoft Management Activity connector: release notes
 
+## 2.0.1
+
+- Content Type is a dropdown of the five audit content types (Audit.General default). Existing values still work: the connector accepts any Audit.* type and DLP.All as before.
+- Time fields show an ISO 8601 UTC example; Limit shows its default (1000) in the form.
+
 ## 2.0.0
 
 - Renamed the connector to `microsoft-management-activity-v2` (label "Microsoft Management Activity v2"). It was `microsoft-management-activity`. Install `microsoft-management-activity-v2` alongside `microsoft-management-activity`: this is a separate connector, not an upgrade in place, and `microsoft-management-activity` and its configurations are left as they are.
