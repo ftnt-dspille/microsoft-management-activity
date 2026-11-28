@@ -1,0 +1,7 @@
+{
+  "operation": "list_subscriptions",
+  "source": "synthetic",
+  "note": "SYNTHETIC. The 2.0.1 sweep did not produce an HTTP 401 for this operation. This mock follows the documented shape of the error and was not captured.",
+  "params": {},
+  "error": "Management Activity HTTP 401: Unauthorized (synthetic)  Connector :: microsoft-management-activity-v2V2.0.1"
+}

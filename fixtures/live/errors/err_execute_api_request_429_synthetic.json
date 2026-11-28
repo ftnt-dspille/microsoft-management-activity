@@ -1,0 +1,10 @@
+{
+  "operation": "execute_api_request",
+  "source": "synthetic",
+  "note": "SYNTHETIC. The 2.0.1 sweep did not produce an HTTP 429 for this operation. This mock follows the documented shape of the error and was not captured.",
+  "params": {
+    "method": "GET",
+    "path": "/subscriptions/list"
+  },
+  "error": "Management Activity HTTP 429: Too Many Requests (synthetic)  Connector :: microsoft-management-activity-v2V2.0.1"
+}

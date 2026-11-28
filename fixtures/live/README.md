@@ -24,6 +24,9 @@ Error mocks in `errors/` (operation, sanitized error text):
 - err_get_content_foreign.json and err_execute_foreign_host.json: host refusal before any call.
 - err_list_content_window_too_long.json: window longer than 24 hours refused before any call.
 
+Every operation also has an HTTP 401, 403, 404 and 429 mock (`err_<op>_<code>[_synthetic].json`). Mocks with
+`"source": "synthetic"` were not produced by the lab feed; the coverage gate in `tests/test_op_coverage.py` checks all 32 pairs.
+
 Not captured: AF20022 (no subscription for the content type). The feed returns it only for a
 type that is not enabled, and the lab keeps all four enabled. The docs-derived sample is in
 `fixtures/management_activity/` for reference.

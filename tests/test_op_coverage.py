@@ -55,3 +55,24 @@ def test_error_class_has_a_mock_labelled_live_or_synthetic(status: str) -> None:
     assert "HTTP {0}".format(status) in body["error"]
     if source == "synthetic":
         assert "synthetic" in body.get("note", "").lower()
+
+
+def _error_mocks(op: str, status: str) -> list:
+    """Every error mock in fixtures/live/errors/ for this operation and HTTP status."""
+    mocks = []
+    for path in sorted((LIVE / "errors").glob("*.json")):
+        body = json.loads(path.read_text())
+        if body.get("operation") == op and "HTTP {0}".format(status) in body.get("error", ""):
+            mocks.append(body)
+    return mocks
+
+
+@pytest.mark.parametrize("status", ["401", "403", "404", "429"])
+@pytest.mark.parametrize("op", OPS)
+def test_operation_has_an_error_mock_for_each_class(op: str, status: str) -> None:
+    mocks = _error_mocks(op, status)
+    assert mocks, "{0} has no HTTP {1} error mock".format(op, status)
+    for body in mocks:
+        assert body.get("source") in ("live", "synthetic"), "{0} {1} mock needs a source".format(op, status)
+        if body["source"] == "synthetic":
+            assert "synthetic" in body.get("note", "").lower()

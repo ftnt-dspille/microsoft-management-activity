@@ -1,5 +1,6 @@
 {
   "operation": "list_content",
+  "source": "live",
   "params": {
     "content_type": "DLP.All",
     "limit": 5

@@ -1,0 +1,9 @@
+{
+  "operation": "get_content",
+  "source": "synthetic",
+  "note": "SYNTHETIC. The 2.0.1 sweep did not produce an HTTP 404 for this operation. This mock follows the documented shape of the error and was not captured.",
+  "params": {
+    "content_uri": "https://manage.office.com/api/v1.0/tenant-placeholder/activity/feed/audit/00000000-0000-0000-0000-000000000001"
+  },
+  "error": "Management Activity HTTP 404: Not Found (synthetic)  Connector :: microsoft-management-activity-v2V2.0.1"
+}
