@@ -1,0 +1,9 @@
+{
+  "operation": "start_subscription",
+  "source": "synthetic",
+  "note": "SYNTHETIC. A repeat start on an enabled type returned Success on 2.0.1, so the start throttle was not reached live. This mock is the documented throttle response, not captured.",
+  "params": {
+    "content_type": "Audit.General"
+  },
+  "error": "Management Activity HTTP 429: Too Many Requests (synthetic)  Connector :: microsoft-management-activity-v2V2.0.1"
+}

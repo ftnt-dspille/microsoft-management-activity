@@ -1,0 +1,70 @@
+{
+  "connector": "microsoft-management-activity-v2",
+  "version": "2.0.1",
+  "ops": [
+    {
+      "op": "health_check",
+      "version": "2.0.1",
+      "status": "pass",
+      "reason": "Success; output carries the declared keys"
+    },
+    {
+      "op": "list_subscriptions",
+      "version": "2.0.1",
+      "status": "pass",
+      "reason": "Success; output carries the declared keys"
+    },
+    {
+      "op": "start_subscription",
+      "version": "2.0.1",
+      "status": "pass",
+      "reason": "start on an enabled type (idempotent, no state change)"
+    },
+    {
+      "op": "stop_subscription",
+      "version": "2.0.1",
+      "status": "fail",
+      "reason": "DLP.All is not enabled and the app lacks its permission; a pass needs stopping an enabled type, which the subscription rule excludes; AF10001"
+    },
+    {
+      "op": "list_content",
+      "version": "2.0.1",
+      "status": "pass",
+      "reason": "Success; output carries the declared keys"
+    },
+    {
+      "op": "get_content",
+      "version": "2.0.1",
+      "status": "pass",
+      "reason": "Success; output carries the declared keys"
+    },
+    {
+      "op": "pull_audit_events",
+      "version": "2.0.1",
+      "status": "pass",
+      "reason": "Success; output carries the declared keys"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "2.0.1",
+      "status": "pass",
+      "reason": "Success; output carries the declared keys"
+    }
+  ],
+  "branches": [
+    {
+      "playbook": "Audit - Suspicious sharing and mailbox rule events",
+      "branch": "clean window (no alert)",
+      "status": "pass",
+      "run_pk": "499889",
+      "reason": "alert step skipped and End reached. Later runs on a 2-minute window found SharingSet events from a lab service account, so this branch depends on tenant activity"
+    },
+    {
+      "playbook": "Audit - Suspicious sharing and mailbox rule events",
+      "branch": "suspicious events (alert)",
+      "status": "pass",
+      "run_pk": "499947",
+      "reason": "suspicious events found; the alert step runs"
+    }
+  ]
+}

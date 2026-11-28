@@ -1,0 +1,10 @@
+{
+  "operation": "execute_api_request",
+  "source": "synthetic",
+  "note": "SYNTHETIC. The 2.0.1 sweep never got a 403: a feed path the app is not granted returned 401 AF10001 (see err_stop_subscription_401.json) and an unknown path returned 404. This mock is written to the documented shape of a refused resource, not captured.",
+  "params": {
+    "method": "GET",
+    "path": "/ServiceComms/Messages"
+  },
+  "error": "Management Activity HTTP 403: Forbidden (synthetic)  Connector :: microsoft-management-activity-v2V2.0.1"
+}

@@ -1,0 +1,8 @@
+{
+  "operation": "stop_subscription",
+  "source": "live",
+  "params": {
+    "content_type": "DLP.All"
+  },
+  "error": "Management Activity HTTP 401 AF10001: The permission set () sent in the request does not include the expected permission.  Connector :: microsoft-management-activity-v2V2.0.1"
+}

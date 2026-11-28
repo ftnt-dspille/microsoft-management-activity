@@ -37,6 +37,10 @@ ERROR_FIXTURES = {
     "err_get_content_foreign.json": "Refusing to call a host",
     "err_execute_foreign_host.json": "Refusing to call a host",
     "err_list_content_window_too_long.json": "24 hours",
+    "err_execute_404_feed_path.json": "HTTP 404",
+    "err_stop_subscription_401.json": "AF10001",
+    "err_403_synthetic.json": "HTTP 403",
+    "err_429_synthetic.json": "HTTP 429",
 }
 
 PLACEHOLDER_GUID = re.compile(r"00000000-0000-0000-0000-0000000000\d\d")
