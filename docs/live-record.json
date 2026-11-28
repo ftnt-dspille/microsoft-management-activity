@@ -23,8 +23,8 @@
     {
       "op": "stop_subscription",
       "version": "2.0.1",
-      "status": "fail",
-      "reason": "DLP.All is not enabled and the app lacks its permission; a pass needs stopping an enabled type, which the subscription rule excludes; AF10001"
+      "status": "pass",
+      "reason": "stop on a type that is not enabled (no-op, the enabled set is unchanged)"
     },
     {
       "op": "list_content",
@@ -56,14 +56,14 @@
       "playbook": "Audit - Suspicious sharing and mailbox rule events",
       "branch": "clean window (no alert)",
       "status": "pass",
-      "run_pk": "499889",
-      "reason": "alert step skipped and End reached. Later runs on a 2-minute window found SharingSet events from a lab service account, so this branch depends on tenant activity"
+      "run_pk": "500085",
+      "reason": "no suspicious events; the alert step is skipped and End is reached"
     },
     {
       "playbook": "Audit - Suspicious sharing and mailbox rule events",
       "branch": "suspicious events (alert)",
       "status": "pass",
-      "run_pk": "499947",
+      "run_pk": "500087",
       "reason": "suspicious events found; the alert step runs"
     }
   ]

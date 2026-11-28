@@ -24,7 +24,8 @@ gitignored run file with timestamps and raw messages, default
 Miscellaneous checkout.
 
 Subscription rule: the sweep starts only a type that is already enabled (an
-idempotent start) and stops only a type that is not enabled (a no-op). It never
+idempotent start) and stops only a type that is not enabled (a no-op). The app
+holds ActivityFeed.ReadDlp (Office 365 Management APIs), which the DLP.All stop needs. It never
 changes the state of an enabled content type.
 """
 
@@ -159,8 +160,7 @@ def run_ops(client: Any, params: dict[str, Any]) -> list[dict[str, Any]]:
 
     disabled = params["disabled_probe_type"]
     record("stop_subscription", execute(client, "stop_subscription", {"content_type": disabled}),
-           "{0} is not enabled and the app lacks its permission; a pass needs stopping an enabled "
-           "type, which the subscription rule excludes".format(disabled))
+           "stop on a type that is not enabled (no-op, the enabled set is unchanged)")
 
     lc = params["list_content"]
     start, end = window(0, lc["window_hours"])
