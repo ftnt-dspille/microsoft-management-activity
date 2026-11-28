@@ -35,7 +35,7 @@
             "since"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795816889,
+          "lastModifyDate": 1795887439,
           "collection": "/api/3/workflow_collections/27f3f2e4-4481-5c1a-9261-4853e21bcc54",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/e25aac46-bc11-52b9-98a1-163988e1ae3d",
@@ -103,7 +103,7 @@
                   "limit": 5000
                 },
                 "mock_result": "{\n  \"data\": {\n    \"content_type\": \"Audit.SharePoint\",\n    \"records\": [\n      {\n        \"CreationTime\": \"2000-01-01T22:26:50\",\n        \"Id\": \"0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d\",\n        \"Operation\": \"SharingSet\",\n        \"RecordType\": 4,\n        \"UserId\": \"analyst@contoso.example\",\n        \"Workload\": \"SharePoint\",\n        \"ObjectId\": \"https://contoso.sharepoint.example/sites/lab/Shared%20Documents/report.docx\"\n      }\n    ],\n    \"count\": 1,\n    \"blobs_fetched\": 1,\n    \"windows\": 1,\n    \"window_start\": \"2000-01-01T16:00:00\",\n    \"window_end\": \"2000-01-01T22:31:02\",\n    \"truncated\": false\n  }\n}",
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "name": "Microsoft Management Activity v2",
                 "operationTitle": "Pull Audit Events Since",
                 "step_variables": [],
@@ -130,7 +130,7 @@
                   "limit": 5000
                 },
                 "mock_result": "{\n  \"data\": {\n    \"content_type\": \"Audit.Exchange\",\n    \"records\": [\n      {\n        \"CreationTime\": \"2000-01-01T22:40:11\",\n        \"Id\": \"1b2c3d4e-5f6a-4b7c-9d8e-0f1a2b3c4d5e\",\n        \"Operation\": \"New-InboxRule\",\n        \"RecordType\": 1,\n        \"UserId\": \"analyst@contoso.example\",\n        \"Workload\": \"Exchange\",\n        \"ObjectId\": \"analyst@contoso.example\"\n      }\n    ],\n    \"count\": 1,\n    \"blobs_fetched\": 1,\n    \"windows\": 1,\n    \"window_start\": \"2000-01-01T16:00:00\",\n    \"window_end\": \"2000-01-01T22:41:00\",\n    \"truncated\": false\n  }\n}",
-                "version": "2.0.0",
+                "version": "2.0.1",
                 "name": "Microsoft Management Activity v2",
                 "operationTitle": "Pull Audit Events Since",
                 "step_variables": [],
