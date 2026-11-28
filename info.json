@@ -365,7 +365,7 @@
         "title": "Tenant ID",
         "type": "text",
         "required": true,
-        "placeholder": "e.g. contoso.onmicrosoft.com",
+        "placeholder": "e.g. example.onmicrosoft.com",
         "description": "Microsoft Entra ID tenant (directory) ID or domain."
       },
       {
