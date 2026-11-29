@@ -9,11 +9,11 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "SOC Use Cases - Microsoft Management Activity v2 (lab)",
+      "name": "SOC Use Cases - Microsoft Management Activity v2",
       "description": "Audit-driven detections over the Office 365 Management Activity feed: pull the SharePoint and Exchange audit records since a time and raise one alert when they include suspicious sharing or mailbox rule events.",
       "visible": true,
       "image": null,
-      "uuid": "27f3f2e4-4481-5c1a-9261-4853e21bcc54",
+      "uuid": "63a9d3ff-648d-563e-95c4-b00a3bcc2dbd",
       "recordTags": [
         "microsoft-management-activity-v2",
         "Microsoft",
@@ -35,10 +35,10 @@
             "since"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795887439,
-          "collection": "/api/3/workflow_collections/27f3f2e4-4481-5c1a-9261-4853e21bcc54",
+          "lastModifyDate": 1795961436,
+          "collection": "/api/3/workflow_collections/63a9d3ff-648d-563e-95c4-b00a3bcc2dbd",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/e25aac46-bc11-52b9-98a1-163988e1ae3d",
+          "triggerStep": "/api/3/workflow_steps/3f2c1096-9638-5386-8fa7-7d9e5d3b4e61",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -87,7 +87,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
-              "uuid": "e25aac46-bc11-52b9-98a1-163988e1ae3d"
+              "uuid": "3f2c1096-9638-5386-8fa7-7d9e5d3b4e61"
             },
             {
               "@type": "WorkflowStep",
@@ -114,7 +114,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "42661e04-e3f2-518d-9f7b-31045d663ed9"
+              "uuid": "318f84f2-b56c-5eaf-a0df-2a0957694dd5"
             },
             {
               "@type": "WorkflowStep",
@@ -141,7 +141,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "1146a313-5553-5e22-bec1-21f266ab37bf"
+              "uuid": "6c03fb5d-bade-5e01-9cb4-59f35a5908ae"
             },
             {
               "@type": "WorkflowStep",
@@ -157,7 +157,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "26c53b28-1eb2-57f5-b3fd-f79764256e42"
+              "uuid": "c1f11163-a670-57c4-ac47-c8feb7ab792b"
             },
             {
               "@type": "WorkflowStep",
@@ -168,13 +168,13 @@
                   {
                     "option": "suspicious events found",
                     "condition": "{{ vars.suspicious_count | int > 0 }}",
-                    "step_iri": "/api/3/workflow_steps/e3fa881b-c3d9-59c6-b031-2018074eb4a4",
+                    "step_iri": "/api/3/workflow_steps/9af84fde-eb9e-5750-a64f-a6df308d4c3a",
                     "step_name": "Log Suspicious Events"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/e8d74af7-cc5c-5355-9213-9d35da51d803",
+                    "step_iri": "/api/3/workflow_steps/632eced1-e8aa-5093-aec3-be9bd14d74c6",
                     "step_name": "End"
                   }
                 ]
@@ -184,7 +184,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "4e908d17-586a-584d-85f9-f996b870f93f"
+              "uuid": "277f3a1e-553f-5530-897e-5a8a54e3cba6"
             },
             {
               "@type": "WorkflowStep",
@@ -202,7 +202,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/2597053c-e718-44b4-8394-4d40fe26d357",
               "group": null,
-              "uuid": "e3fa881b-c3d9-59c6-b031-2018074eb4a4"
+              "uuid": "9af84fde-eb9e-5750-a64f-a6df308d4c3a"
             },
             {
               "@type": "WorkflowStep",
@@ -224,86 +224,86 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "e8d74af7-cc5c-5355-9213-9d35da51d803"
+              "uuid": "632eced1-e8aa-5093-aec3-be9bd14d74c6"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> Pull SharePoint Events",
-              "targetStep": "/api/3/workflow_steps/42661e04-e3f2-518d-9f7b-31045d663ed9",
-              "sourceStep": "/api/3/workflow_steps/e25aac46-bc11-52b9-98a1-163988e1ae3d",
+              "targetStep": "/api/3/workflow_steps/318f84f2-b56c-5eaf-a0df-2a0957694dd5",
+              "sourceStep": "/api/3/workflow_steps/3f2c1096-9638-5386-8fa7-7d9e5d3b4e61",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "6d37daab-281f-5966-84e4-b92d0787ffd4"
+              "uuid": "9d275dca-f53c-5e32-abd5-4e2017e4cee3"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Pull SharePoint Events -> Pull Exchange Events",
-              "targetStep": "/api/3/workflow_steps/1146a313-5553-5e22-bec1-21f266ab37bf",
-              "sourceStep": "/api/3/workflow_steps/42661e04-e3f2-518d-9f7b-31045d663ed9",
+              "targetStep": "/api/3/workflow_steps/6c03fb5d-bade-5e01-9cb4-59f35a5908ae",
+              "sourceStep": "/api/3/workflow_steps/318f84f2-b56c-5eaf-a0df-2a0957694dd5",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "9940c7de-70ac-526c-845c-7fe5337efd05"
+              "uuid": "b0df60bd-f4ab-537d-b8b6-263fa551d9c1"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Pull Exchange Events -> Find Suspicious Events",
-              "targetStep": "/api/3/workflow_steps/26c53b28-1eb2-57f5-b3fd-f79764256e42",
-              "sourceStep": "/api/3/workflow_steps/1146a313-5553-5e22-bec1-21f266ab37bf",
+              "targetStep": "/api/3/workflow_steps/c1f11163-a670-57c4-ac47-c8feb7ab792b",
+              "sourceStep": "/api/3/workflow_steps/6c03fb5d-bade-5e01-9cb4-59f35a5908ae",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "bc82d119-121d-5677-a496-a38ad17a0495"
+              "uuid": "67b84210-efeb-588e-b9ff-d8093938365c"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Find Suspicious Events -> Any Suspicious",
-              "targetStep": "/api/3/workflow_steps/4e908d17-586a-584d-85f9-f996b870f93f",
-              "sourceStep": "/api/3/workflow_steps/26c53b28-1eb2-57f5-b3fd-f79764256e42",
+              "targetStep": "/api/3/workflow_steps/277f3a1e-553f-5530-897e-5a8a54e3cba6",
+              "sourceStep": "/api/3/workflow_steps/c1f11163-a670-57c4-ac47-c8feb7ab792b",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "20e17dcb-aa82-5279-836a-5023798c4c93"
+              "uuid": "d250b763-2b26-57e9-b6b3-88c06876555f"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Any Suspicious -> Log Suspicious Events",
-              "targetStep": "/api/3/workflow_steps/e3fa881b-c3d9-59c6-b031-2018074eb4a4",
-              "sourceStep": "/api/3/workflow_steps/4e908d17-586a-584d-85f9-f996b870f93f",
+              "targetStep": "/api/3/workflow_steps/9af84fde-eb9e-5750-a64f-a6df308d4c3a",
+              "sourceStep": "/api/3/workflow_steps/277f3a1e-553f-5530-897e-5a8a54e3cba6",
               "label": "suspicious events found",
               "isExecuted": false,
               "group": null,
-              "uuid": "d9ec2723-f640-53ab-87f5-be4951e3cb16"
+              "uuid": "7fe358a9-ff95-5e53-855e-0f51cb67a664"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Any Suspicious -> End",
-              "targetStep": "/api/3/workflow_steps/e8d74af7-cc5c-5355-9213-9d35da51d803",
-              "sourceStep": "/api/3/workflow_steps/4e908d17-586a-584d-85f9-f996b870f93f",
+              "targetStep": "/api/3/workflow_steps/632eced1-e8aa-5093-aec3-be9bd14d74c6",
+              "sourceStep": "/api/3/workflow_steps/277f3a1e-553f-5530-897e-5a8a54e3cba6",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "b17f7363-d43d-5ba3-bbb3-f846541274f7"
+              "uuid": "34451413-b702-53c4-9ddc-bbf37e4109b2"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Log Suspicious Events -> End",
-              "targetStep": "/api/3/workflow_steps/e8d74af7-cc5c-5355-9213-9d35da51d803",
-              "sourceStep": "/api/3/workflow_steps/e3fa881b-c3d9-59c6-b031-2018074eb4a4",
+              "targetStep": "/api/3/workflow_steps/632eced1-e8aa-5093-aec3-be9bd14d74c6",
+              "sourceStep": "/api/3/workflow_steps/9af84fde-eb9e-5750-a64f-a6df308d4c3a",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "4acaf78b-6d3d-5d4e-a107-c415849bfaa4"
+              "uuid": "e426e1a5-a43d-5e27-9bb3-17bc7cad6b38"
             }
           ],
           "groups": [],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "1e803766-8c65-524d-bbf5-ef62e1110c48",
+          "uuid": "844135d4-0984-5403-beed-b0c2d6427f62",
           "owners": [],
           "isPrivate": false
         }
