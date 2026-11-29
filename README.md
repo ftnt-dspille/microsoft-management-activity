@@ -68,3 +68,32 @@ remain. It is inactive by default and runs on demand with the `since` input. Eve
 
 Live status (1.0.1, lab box): the suspicious branch raised an alert with the operations and actors, and the
 clean window ended without one. Both were run end to end.
+
+## Setting up a test environment
+
+1. Tenant: a Microsoft 365 tenant with Exchange Online, SharePoint Online and Entra ID audit data. The
+   lab used a Microsoft 365 E5 trial tenant with three test users.
+2. Turn on auditing first. Microsoft Purview portal > Audit > "Start recording user and admin
+   activity", then wait. Until the audit back end is provisioned, `start_subscription` and
+   `list_content` fail with `400 ... Tenant <tenant-id> does not exist`, even with the right permission.
+3. Entra ID > App registrations > New registration (single tenant). Certificates & secrets > New client
+   secret.
+4. Make the Office 365 Management APIs visible: request one token for `https://manage.office.com` with
+   the app (any client-credentials request does this). Only then does "Office 365 Management APIs" appear
+   under "APIs my organization uses" in API permissions.
+5. API permissions > Office 365 Management APIs > Application permissions > `ActivityFeed.Read`. Add
+   `ActivityFeed.ReadDlp` only if you subscribe to `DLP.All`. Click Grant admin consent. Graph does not
+   show these roles, so check them in the Office 365 Management APIs tab.
+6. Configure the connector with Tenant ID, Client ID, Client Secret, Verify SSL on, and run Health Check.
+   Health Check lists the subscriptions. Start the content types you need with Start Subscription (one
+   start per 15 minutes; Audit.General, Audit.AzureActiveDirectory, Audit.Exchange, Audit.SharePoint).
+7. Seed activity. Sign in as a test user (Audit.AzureActiveDirectory), create an inbox rule (Audit.Exchange),
+   and share a file with an outside address or a guest (Audit.SharePoint). Records appear only after
+   Microsoft has ingested them. In the lab the first blobs took several hours to arrive, so plan for a
+   long wait before the first live run.
+8. Offline tests: see the Testing section above. The live suite reads the same `M365_*` variables and skips when they are absent.
+9. Live capture: `tools/capture_management_activity.py` is read-only, except `--start-subscriptions`, which
+   starts missing content types. It writes sanitised fixtures under `fixtures/live/`.
+10. Known limits: records written while a subscription is stopped are never recorded, so stop/start is not
+   a pause. Audit.General does not carry SharePoint or Exchange detail. DLP records need `DLP.All`. The
+   401, 403, 404 and 429 error classes are not all captured live, so check those mocks as synthetic.
