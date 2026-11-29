@@ -58,6 +58,17 @@ environment or from a local, gitignored `scratch/.env.m365`. Without them it ski
 
 Packaging: `scripts/package.sh` writes `dist/microsoft-management-activity-v2-<version>.tgz`.
 
+## Make targets
+
+- `make test`: offline suite with the coverage gate (`COV_MIN`, default 80). No box and no tenant call.
+- `make seed INSTANCE=<alias>` (with `LIVE_ENV=<envrun file>` for the app credentials): read-only. Writes the
+  time windows, the subscription types that may be started or stopped, and one audit blob URI into
+  `scratch/seed.json` (gitignored). It starts, stops and creates nothing.
+- `make live INSTANCE=<alias> LIVE_ENV=<envrun file>`: seeds, then runs `live.yaml` (eight operations, one
+  expected refusal, and the two branches of the audit playbook) and writes `docs/live-record.json`.
+- `make setup PYFSR=<spec>` installs the pyfsr that carries `pyfsr.connector_live`. The `.venv/.installed` marker
+  stops a second install, so delete it to switch pyfsr versions.
+
 ## Playbooks
 
 `playbooks/playbooks.yaml` (built with `python3 playbooks/build.py`, which runs fsrpb validate and compile)

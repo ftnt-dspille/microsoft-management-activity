@@ -1,70 +1,107 @@
 {
   "connector": "microsoft-management-activity-v2",
   "version": "2.0.1",
+  "ops_total": 9,
   "ops": [
     {
       "op": "health_check",
       "version": "2.0.1",
-      "status": "pass",
-      "reason": "Success; output carries the declared keys"
+      "status": "ok",
+      "note": "token and subscription count",
+      "ref": "op:1"
     },
     {
       "op": "list_subscriptions",
       "version": "2.0.1",
-      "status": "pass",
-      "reason": "Success; output carries the declared keys"
+      "status": "ok",
+      "note": "audit subscriptions and their status",
+      "ref": "op:2"
     },
     {
       "op": "start_subscription",
       "version": "2.0.1",
-      "status": "pass",
-      "reason": "start on an enabled type (idempotent, no state change)"
+      "status": "ok",
+      "note": "start on an enabled type (idempotent, no state change); needs-provisioning unless the seed found it enabled",
+      "ref": "op:3"
     },
     {
       "op": "stop_subscription",
       "version": "2.0.1",
-      "status": "pass",
-      "reason": "stop on a type that is not enabled (no-op, the enabled set is unchanged)"
+      "status": "ok",
+      "note": "stop on a type that is not enabled (no-op); needs-provisioning if the seed found it enabled",
+      "ref": "op:4"
     },
     {
       "op": "list_content",
       "version": "2.0.1",
-      "status": "pass",
-      "reason": "Success; output carries the declared keys"
+      "status": "ok",
+      "note": "24-hour window that ends an hour ago",
+      "ref": "op:5"
     },
     {
       "op": "get_content",
       "version": "2.0.1",
-      "status": "pass",
-      "reason": "Success; output carries the declared keys"
+      "status": "ok",
+      "note": "records of one blob from the list above; needs-provisioning when the window had no blob",
+      "ref": "op:6"
     },
     {
       "op": "pull_audit_events",
       "version": "2.0.1",
-      "status": "pass",
-      "reason": "Success; output carries the declared keys"
+      "status": "ok",
+      "note": "30 hours, walked in 24-hour windows, with a resume cursor",
+      "ref": "op:7"
     },
     {
       "op": "execute_api_request",
       "version": "2.0.1",
-      "status": "pass",
-      "reason": "Success; output carries the declared keys"
+      "status": "ok",
+      "note": "read-only GET on the feed",
+      "ref": "op:8"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "2.0.1",
+      "status": "expected-error",
+      "note": "404 is an expected refusal: the feed path does not exist",
+      "ref": "op:9",
+      "id": "execute_api_request_unknown_path"
     }
   ],
   "branches": [
     {
-      "playbook": "Audit - Suspicious sharing and mailbox rule events",
-      "branch": "clean window (no alert)",
-      "status": "pass",
-      "run_pk": "500085",
-      "reason": "no suspicious events; the alert step is skipped and End is reached"
+      "branch": "clean_window_no_alert",
+      "version": "2.0.1",
+      "status": "finished",
+      "expected_outcome": "clean_no_alert",
+      "result": "live",
+      "ref": "run:1"
     },
     {
-      "playbook": "Audit - Suspicious sharing and mailbox rule events",
-      "branch": "suspicious events (alert)",
-      "status": "pass",
-      "run_pk": "500087",
-      "reason": "suspicious events found; the alert step runs"
+      "branch": "suspicious_events_alert",
+      "version": "2.0.1",
+      "status": "finished",
+      "expected_outcome": "suspicious_alert",
+      "result": "live",
+      "ref": "run:2"
+    }
+  ],
+  "not_live_testable": [
+    {
+      "item": "HTTP 401 and 403 from the feed (a wrong client secret, or a token without ActivityFeed.Read)",
+      "reason": "the lab configuration is valid and no second configuration with a wrong secret exists on the box; the 401 and 403 mocks in fixtures/live/errors are synthetic"
+    },
+    {
+      "item": "HTTP 429 from a repeated start_subscription (throttle of one start per 15 minutes)",
+      "reason": "timing-dependent, not asserted; the sweep's repeat-start probe is kept in tools/live_sweep.py run_error_probes"
+    },
+    {
+      "item": "clean branch: the Log Suspicious Events step is skipped",
+      "reason": "the harness checks that End finished, not that the alert step was skipped; tools/live_sweep.py asserts the skip"
+    },
+    {
+      "item": "enable or disable a content type (state change of the tenant's audit subscriptions)",
+      "reason": "the seed only passes a type already in the needed state, so the harness never changes tenant audit state; enabling a type stays a manual step (README step 6)"
     }
   ]
 }

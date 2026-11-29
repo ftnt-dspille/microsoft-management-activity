@@ -1,0 +1,64 @@
+# Live test for microsoft-management-activity-v2, run by `python -m pyfsr.connector_live`
+# (wrapped by `make live INSTANCE=<alias>`, which seeds first). Credentials come from the
+# connector configuration on the box. The time windows, the subscription types that may be
+# started or stopped, and one audit blob URI come from scratch/seed.json (tools/seed_management_activity.py).
+# No tenant value is in this file.
+connector: microsoft-management-activity-v2
+config: "M365 Lab Management Activity"
+playbooks:
+  source: playbooks/playbooks.yaml
+  fsrpb_db: .cache/fsr_reference.db
+ops:
+  - op: health_check
+    note: "token and subscription count"
+  - op: list_subscriptions
+    note: "audit subscriptions and their status"
+  - op: start_subscription
+    params: {content_type: "${seed:start_type}"}
+    note: "start on an enabled type (idempotent, no state change); needs-provisioning unless the seed found it enabled"
+  - op: stop_subscription
+    params: {content_type: "${seed:stop_type}"}
+    note: "stop on a type that is not enabled (no-op); needs-provisioning if the seed found it enabled"
+  - op: list_content
+    params: {content_type: Audit.General, start_time: "${seed:list_start}", end_time: "${seed:list_end}", limit: 50}
+    note: "24-hour window that ends an hour ago"
+  - op: get_content
+    params: {content_uri: "${seed:content_uri}"}
+    note: "records of one blob from the list above; needs-provisioning when the window had no blob"
+  - op: pull_audit_events
+    params: {content_type: Audit.SharePoint, since: "${seed:pull_since}", until: "${seed:pull_until}", limit: 50}
+    note: "30 hours, walked in 24-hour windows, with a resume cursor"
+  - op: execute_api_request
+    params: {method: GET, path: /subscriptions/list}
+    note: "read-only GET on the feed"
+  - op: execute_api_request
+    id: execute_api_request_unknown_path
+    params: {method: GET, path: /ServiceComms/Messages}
+    expect: error
+    note: "404 is an expected refusal: the feed path does not exist"
+branches:
+  # Both branches run the same playbook. The clean window has no suspicious event and must reach End.
+  # The suspicious window must raise the alert step.
+  - name: clean_window_no_alert
+    playbook: "Audit - Suspicious sharing and mailbox rule events"
+    collection: "SOC Use Cases - Microsoft Management Activity v2"
+    env: {since: "${seed:clean_since}"}
+    expect_step: "End"
+    expect_outcome: clean_no_alert
+    timeout: 240
+  - name: suspicious_events_alert
+    playbook: "Audit - Suspicious sharing and mailbox rule events"
+    collection: "SOC Use Cases - Microsoft Management Activity v2"
+    env: {since: "${seed:suspicious_since}"}
+    expect_step: "Log Suspicious Events"
+    expect_outcome: suspicious_alert
+    timeout: 240
+not_live_testable:
+  - item: "HTTP 401 and 403 from the feed (a wrong client secret, or a token without ActivityFeed.Read)"
+    reason: "the lab configuration is valid and no second configuration with a wrong secret exists on the box; the 401 and 403 mocks in fixtures/live/errors are synthetic"
+  - item: "HTTP 429 from a repeated start_subscription (throttle of one start per 15 minutes)"
+    reason: "timing-dependent, not asserted; the sweep's repeat-start probe is kept in tools/live_sweep.py run_error_probes"
+  - item: "clean branch: the Log Suspicious Events step is skipped"
+    reason: "the harness checks that End finished, not that the alert step was skipped; tools/live_sweep.py asserts the skip"
+  - item: "enable or disable a content type (state change of the tenant's audit subscriptions)"
+    reason: "the seed only passes a type already in the needed state, so the harness never changes tenant audit state; enabling a type stays a manual step (README step 6)"

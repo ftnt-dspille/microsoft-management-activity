@@ -18,8 +18,7 @@ Environment:
   parent Miscellaneous checkout. Real tenant values live there, never in this file.
 - ``M365_TENANT_ID``: used only to build the 404 probe URI on the activity host.
 
-Writes ``docs/live-record.json`` (no timestamps, no tenant data) and a local
-gitignored run file with timestamps and raw messages, default
+Writes only the local gitignored run file with timestamps and raw messages, default
 ``scratch/live-runs/microsoft-management-activity-v2-runs.json`` under the
 Miscellaneous checkout.
 
@@ -47,7 +46,6 @@ CONFIG = "M365 Lab Management Activity"
 MISC = Path.home() / "PycharmProjects" / "Miscellaneous"
 DEFAULT_PARAMS = MISC / "fortisoar" / "scratch" / "live-params" / "microsoft-management-activity-v2.json"
 LOCAL_RUNS = MISC / "fortisoar" / "scratch" / "live-runs" / "microsoft-management-activity-v2-runs.json"
-TRACKED_RECORD = REPO / "docs" / "live-record.json"
 INFO = REPO / "info.json"
 
 ARRAY_OPS = {"list_subscriptions", "list_content", "get_content"}
@@ -276,29 +274,15 @@ def main(argv: list[str]) -> int:
     probes = run_error_probes(client, params)
     branch_rows = run_branches(client, params) if args.branches else None
 
-    tracked_ops = []
     local_ops = []
     for row in op_results:
-        tracked_ops.append({"op": row["op"], "version": VERSION, "status": row["status"],
-                            "reason": sanitize(row["reason"])})
         local_ops.append({"op": row["op"], "status": row["status"], "reason": row["reason"],
                           "message": sanitize_message(row["res"]) if row["res"] else ""})
 
     local_probes = {k: {"status": v["status"], "error_class": error_class(v["message"]),
                         "message": sanitize_message(v)} for k, v in probes.items()}
 
-    prior = json.loads(TRACKED_RECORD.read_text()) if TRACKED_RECORD.exists() else {}
-    tracked = {
-        "connector": CONNECTOR,
-        "version": VERSION,
-        "ops": tracked_ops,
-        "branches": branch_rows if branch_rows is not None else prior.get("branches", []),
-    }
-    write_json(TRACKED_RECORD, tracked)
-
-    local_branches = None
-    if branch_rows is not None:
-        local_branches = branch_rows
+    local_branches = branch_rows
     local = {
         "connector": CONNECTOR,
         "version": VERSION,
