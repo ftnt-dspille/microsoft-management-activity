@@ -36,6 +36,12 @@ ops:
     params: {method: GET, path: /ServiceComms/Messages}
     expect: error
     note: "404 is an expected refusal: the feed path does not exist"
+  - op: list_subscriptions
+    id: list_subscriptions_bad_secret
+    config: "Management Activity v2 Bad Secret (lab)"
+    expect: error
+    expect_error: {status: 400, contains: "AADSTS7000215"}
+    note: "non-default configuration with a wrong client secret: the token request is refused before any feed call"
 branches:
   # Both branches run the same playbook. The clean window has no suspicious event and must reach End.
   # The suspicious window must raise the alert step.
@@ -54,8 +60,8 @@ branches:
     expect_outcome: suspicious_alert
     timeout: 240
 not_live_testable:
-  - item: "HTTP 401 and 403 from the feed (a wrong client secret, or a token without ActivityFeed.Read)"
-    reason: "the lab configuration is valid and no second configuration with a wrong secret exists on the box; the 401 and 403 mocks in fixtures/live/errors are synthetic"
+  - item: "HTTP 403 from the feed (a token without ActivityFeed.Read)"
+    reason: "the lab app holds ActivityFeed.Read, so a live 403 needs a second app without it; the 403 mock in fixtures/live/errors is synthetic. The live 401 is covered by the bad-secret configuration row"
   - item: "HTTP 429 from a repeated start_subscription (throttle of one start per 15 minutes)"
     reason: "timing-dependent, not asserted; the sweep's repeat-start probe is kept in tools/live_sweep.py run_error_probes"
   - item: "clean branch: the Log Suspicious Events step is skipped"
