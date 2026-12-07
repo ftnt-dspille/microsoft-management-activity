@@ -13,7 +13,7 @@
 #
 # connectors: microsoft-management-activity-v2 (config: M365 Lab Management Activity)
 
-collection: SOC Use Cases - Microsoft Management Activity v2
+collection: Sample - Microsoft Management Activity v2 - 2.0.2
 description: >-
   Audit-driven detections over the Office 365 Management Activity feed: pull the
   SharePoint and Exchange audit records since a time and raise one alert when they
@@ -131,3 +131,252 @@ playbooks:
 
   - name: End
     type: end
+
+- name: "Microsoft Management Activity v2: Health Check"
+  description: >-
+    Runs the Health Check operation of the Microsoft Management Activity v2 connector and returns a readable
+    summary. Inputs: none. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: []
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Management Activity v2: Health Check"
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-management-activity-v2
+      operation: health_check
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Health Check result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Management Activity v2: List Subscriptions"
+  description: >-
+    Runs the List Subscriptions operation of the Microsoft Management Activity v2 connector and returns a readable
+    summary. Inputs: none. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: []
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Management Activity v2: List Subscriptions"
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-management-activity-v2
+      operation: list_subscriptions
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "List Subscriptions result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Management Activity v2: Start Subscription"
+  description: >-
+    Runs the Start Subscription operation of the Microsoft Management Activity v2 connector and returns a readable
+    summary. Inputs: content_type. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [content_type]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Management Activity v2: Start Subscription"
+      inputVariables:
+        - {name: content_type, type: string, label: "Content Type"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-management-activity-v2
+      operation: start_subscription
+      params:
+        content_type: "{{ vars.input.params.content_type }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Start Subscription result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Management Activity v2: Stop Subscription"
+  description: >-
+    Runs the Stop Subscription operation of the Microsoft Management Activity v2 connector and returns a readable
+    summary. Inputs: content_type. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [content_type]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Management Activity v2: Stop Subscription"
+      inputVariables:
+        - {name: content_type, type: string, label: "Content Type"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-management-activity-v2
+      operation: stop_subscription
+      params:
+        content_type: "{{ vars.input.params.content_type }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Stop Subscription result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Management Activity v2: List Available Content"
+  description: >-
+    Runs the List Available Content operation of the Microsoft Management Activity v2 connector and returns a readable
+    summary. Inputs: content_type, start_time, end_time, limit. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [content_type, start_time, end_time, limit]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Management Activity v2: List Available Content"
+      inputVariables:
+        - {name: content_type, type: string, label: "Content Type"}
+        - {name: start_time, type: string, label: "Start Time"}
+        - {name: end_time, type: string, label: "End Time"}
+        - {name: limit, type: integer, label: "Limit"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-management-activity-v2
+      operation: list_content
+      params:
+        content_type: "{{ vars.input.params.content_type }}"
+        start_time: "{{ vars.input.params.start_time }}"
+        end_time: "{{ vars.input.params.end_time }}"
+        limit: "{{ vars.input.params.limit }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "List Available Content result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Management Activity v2: Get Content Blob"
+  description: >-
+    Runs the Get Content Blob operation of the Microsoft Management Activity v2 connector and returns a readable
+    summary. Inputs: content_uri. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [content_uri]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Management Activity v2: Get Content Blob"
+      inputVariables:
+        - {name: content_uri, type: string, label: "Content URI"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-management-activity-v2
+      operation: get_content
+      params:
+        content_uri: "{{ vars.input.params.content_uri }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Get Content Blob result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end
+
+- name: "Microsoft Management Activity v2: Execute API Request"
+  description: >-
+    Runs the Execute API Request operation of the Microsoft Management Activity v2 connector and returns a readable
+    summary. Inputs: method, path, query, body. Blank optional inputs are sent as empty
+    values, so fill in only what the operation needs.
+  is_active: true
+  parameters: [method, path, query, body]
+  steps:
+
+    - name: Start
+      type: start
+      module: incidents
+      requires_record: false
+      button_label: "Microsoft Management Activity v2: Execute API Request"
+      inputVariables:
+        - {name: method, type: string, label: "Method"}
+        - {name: path, type: string, label: "Path"}
+        - {name: query, type: string, label: "Query"}
+        - {name: body, type: string, label: "Body"}
+      next: Run Operation
+
+    - name: Run Operation
+      type: connector
+      connector: microsoft-management-activity-v2
+      operation: execute_api_request
+      params:
+        method: "{{ vars.input.params.method }}"
+        path: "{{ vars.input.params.path }}"
+        query: "{{ vars.input.params.query }}"
+        body: "{{ vars.input.params.body }}"
+      next: Summarise
+
+    - name: Summarise
+      type: set_variable
+      vars:
+        summary: "Execute API Request result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+      next: End
+
+    - name: End
+      type: end

@@ -9,11 +9,11 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "SOC Use Cases - Microsoft Management Activity v2",
+      "name": "Sample - Microsoft Management Activity v2 - 2.0.2",
       "description": "Audit-driven detections over the Office 365 Management Activity feed: pull the SharePoint and Exchange audit records since a time and raise one alert when they include suspicious sharing or mailbox rule events.",
       "visible": true,
       "image": null,
-      "uuid": "63a9d3ff-648d-563e-95c4-b00a3bcc2dbd",
+      "uuid": "a42e6ad9-62f9-5fac-a57c-127e13a8a445",
       "recordTags": [
         "microsoft-management-activity-v2",
         "Microsoft",
@@ -35,10 +35,10 @@
             "since"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795961436,
-          "collection": "/api/3/workflow_collections/63a9d3ff-648d-563e-95c4-b00a3bcc2dbd",
+          "lastModifyDate": 1796687260,
+          "collection": "/api/3/workflow_collections/a42e6ad9-62f9-5fac-a57c-127e13a8a445",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/3f2c1096-9638-5386-8fa7-7d9e5d3b4e61",
+          "triggerStep": "/api/3/workflow_steps/621f79c3-6764-57d2-a547-5d68071a6148",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -47,7 +47,11 @@
               "arguments": {
                 "inputVariables": [
                   {
-                    "name": "since"
+                    "name": "since",
+                    "formType": "text",
+                    "label": "Since",
+                    "dataType": "text",
+                    "type": "string"
                   }
                 ],
                 "title": "Audit - Suspicious sharing and rule events",
@@ -87,7 +91,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
-              "uuid": "3f2c1096-9638-5386-8fa7-7d9e5d3b4e61"
+              "uuid": "621f79c3-6764-57d2-a547-5d68071a6148"
             },
             {
               "@type": "WorkflowStep",
@@ -114,7 +118,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "318f84f2-b56c-5eaf-a0df-2a0957694dd5"
+              "uuid": "63e61d19-49e1-5c3e-9fa1-1d4239891485"
             },
             {
               "@type": "WorkflowStep",
@@ -141,7 +145,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "6c03fb5d-bade-5e01-9cb4-59f35a5908ae"
+              "uuid": "5c779cfe-9f20-5c03-b88f-19376a4ce0b7"
             },
             {
               "@type": "WorkflowStep",
@@ -157,7 +161,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "c1f11163-a670-57c4-ac47-c8feb7ab792b"
+              "uuid": "d5aad113-e2a7-593d-b1bd-c3720a00c57a"
             },
             {
               "@type": "WorkflowStep",
@@ -168,13 +172,13 @@
                   {
                     "option": "suspicious events found",
                     "condition": "{{ vars.suspicious_count | int > 0 }}",
-                    "step_iri": "/api/3/workflow_steps/9af84fde-eb9e-5750-a64f-a6df308d4c3a",
+                    "step_iri": "/api/3/workflow_steps/f0d32b7f-64ee-5e53-a5a7-9cfa64f1ae0a",
                     "step_name": "Log Suspicious Events"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/632eced1-e8aa-5093-aec3-be9bd14d74c6",
+                    "step_iri": "/api/3/workflow_steps/cb156267-ca86-541f-8b34-7a7d1343daa3",
                     "step_name": "End"
                   }
                 ]
@@ -184,7 +188,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "277f3a1e-553f-5530-897e-5a8a54e3cba6"
+              "uuid": "d57bf494-0f8b-59e1-bc1d-adb1563d1156"
             },
             {
               "@type": "WorkflowStep",
@@ -202,7 +206,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/2597053c-e718-44b4-8394-4d40fe26d357",
               "group": null,
-              "uuid": "9af84fde-eb9e-5750-a64f-a6df308d4c3a"
+              "uuid": "f0d32b7f-64ee-5e53-a5a7-9cfa64f1ae0a"
             },
             {
               "@type": "WorkflowStep",
@@ -224,86 +228,1334 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "632eced1-e8aa-5093-aec3-be9bd14d74c6"
+              "uuid": "cb156267-ca86-541f-8b34-7a7d1343daa3"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> Pull SharePoint Events",
-              "targetStep": "/api/3/workflow_steps/318f84f2-b56c-5eaf-a0df-2a0957694dd5",
-              "sourceStep": "/api/3/workflow_steps/3f2c1096-9638-5386-8fa7-7d9e5d3b4e61",
+              "targetStep": "/api/3/workflow_steps/63e61d19-49e1-5c3e-9fa1-1d4239891485",
+              "sourceStep": "/api/3/workflow_steps/621f79c3-6764-57d2-a547-5d68071a6148",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "9d275dca-f53c-5e32-abd5-4e2017e4cee3"
+              "uuid": "6a0723b1-2ab0-500a-8715-11ff04df16e2"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Pull SharePoint Events -> Pull Exchange Events",
-              "targetStep": "/api/3/workflow_steps/6c03fb5d-bade-5e01-9cb4-59f35a5908ae",
-              "sourceStep": "/api/3/workflow_steps/318f84f2-b56c-5eaf-a0df-2a0957694dd5",
+              "targetStep": "/api/3/workflow_steps/5c779cfe-9f20-5c03-b88f-19376a4ce0b7",
+              "sourceStep": "/api/3/workflow_steps/63e61d19-49e1-5c3e-9fa1-1d4239891485",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "b0df60bd-f4ab-537d-b8b6-263fa551d9c1"
+              "uuid": "3070a8a0-78ce-5f01-9eb8-bdc9d6b326d3"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Pull Exchange Events -> Find Suspicious Events",
-              "targetStep": "/api/3/workflow_steps/c1f11163-a670-57c4-ac47-c8feb7ab792b",
-              "sourceStep": "/api/3/workflow_steps/6c03fb5d-bade-5e01-9cb4-59f35a5908ae",
+              "targetStep": "/api/3/workflow_steps/d5aad113-e2a7-593d-b1bd-c3720a00c57a",
+              "sourceStep": "/api/3/workflow_steps/5c779cfe-9f20-5c03-b88f-19376a4ce0b7",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "67b84210-efeb-588e-b9ff-d8093938365c"
+              "uuid": "a0521c1f-5f92-5dde-9f22-747a97ed426b"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Find Suspicious Events -> Any Suspicious",
-              "targetStep": "/api/3/workflow_steps/277f3a1e-553f-5530-897e-5a8a54e3cba6",
-              "sourceStep": "/api/3/workflow_steps/c1f11163-a670-57c4-ac47-c8feb7ab792b",
+              "targetStep": "/api/3/workflow_steps/d57bf494-0f8b-59e1-bc1d-adb1563d1156",
+              "sourceStep": "/api/3/workflow_steps/d5aad113-e2a7-593d-b1bd-c3720a00c57a",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "d250b763-2b26-57e9-b6b3-88c06876555f"
+              "uuid": "d86ce669-18ba-56c0-b684-e907033921c7"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Any Suspicious -> Log Suspicious Events",
-              "targetStep": "/api/3/workflow_steps/9af84fde-eb9e-5750-a64f-a6df308d4c3a",
-              "sourceStep": "/api/3/workflow_steps/277f3a1e-553f-5530-897e-5a8a54e3cba6",
+              "targetStep": "/api/3/workflow_steps/f0d32b7f-64ee-5e53-a5a7-9cfa64f1ae0a",
+              "sourceStep": "/api/3/workflow_steps/d57bf494-0f8b-59e1-bc1d-adb1563d1156",
               "label": "suspicious events found",
               "isExecuted": false,
               "group": null,
-              "uuid": "7fe358a9-ff95-5e53-855e-0f51cb67a664"
+              "uuid": "36bb302d-6405-5dad-9646-b309a1eafd5b"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Any Suspicious -> End",
-              "targetStep": "/api/3/workflow_steps/632eced1-e8aa-5093-aec3-be9bd14d74c6",
-              "sourceStep": "/api/3/workflow_steps/277f3a1e-553f-5530-897e-5a8a54e3cba6",
+              "targetStep": "/api/3/workflow_steps/cb156267-ca86-541f-8b34-7a7d1343daa3",
+              "sourceStep": "/api/3/workflow_steps/d57bf494-0f8b-59e1-bc1d-adb1563d1156",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "34451413-b702-53c4-9ddc-bbf37e4109b2"
+              "uuid": "6a7817fa-5a2e-5b73-a352-09d056c51ac6"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Log Suspicious Events -> End",
-              "targetStep": "/api/3/workflow_steps/632eced1-e8aa-5093-aec3-be9bd14d74c6",
-              "sourceStep": "/api/3/workflow_steps/9af84fde-eb9e-5750-a64f-a6df308d4c3a",
+              "targetStep": "/api/3/workflow_steps/cb156267-ca86-541f-8b34-7a7d1343daa3",
+              "sourceStep": "/api/3/workflow_steps/f0d32b7f-64ee-5e53-a5a7-9cfa64f1ae0a",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "e426e1a5-a43d-5e27-9bb3-17bc7cad6b38"
+              "uuid": "86d333d2-d5b5-50b0-a47b-765965175f27"
             }
           ],
           "groups": [],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "844135d4-0984-5403-beed-b0c2d6427f62",
+          "uuid": "35e6152a-2dea-5ba2-8b4a-69194fc02221",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Microsoft Management Activity v2: Health Check",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Health Check operation of the Microsoft Management Activity v2 connector and returns a readable summary. Inputs: none. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1796687260,
+          "collection": "/api/3/workflow_collections/a42e6ad9-62f9-5fac-a57c-127e13a8a445",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/bac27aef-69db-5849-bd89-510007c9b00a",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "title": "Microsoft Management Activity v2: Health Check",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "8d903c98-9376-5dfa-8d01-2cd1751d02a4",
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "bac27aef-69db-5849-bd89-510007c9b00a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-management-activity-v2",
+                "operation": "health_check",
+                "version": "2.0.1",
+                "name": "Microsoft Management Activity v2",
+                "operationTitle": "Health Check",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": "28b06533-9b53-4d71-bcb9-9702a782cb77"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "685b7019-51fb-5352-898c-7846fef00072"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Health Check result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "6a99ca5b-ed74-51dc-b80b-031c8a5b0371"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "4cbc07d1-2162-5fff-a4d8-960177fe35cd"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/685b7019-51fb-5352-898c-7846fef00072",
+              "sourceStep": "/api/3/workflow_steps/bac27aef-69db-5849-bd89-510007c9b00a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "41d816c5-a116-50c5-a454-12930a929a72"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/6a99ca5b-ed74-51dc-b80b-031c8a5b0371",
+              "sourceStep": "/api/3/workflow_steps/685b7019-51fb-5352-898c-7846fef00072",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f930ee80-1d7b-587a-a858-7b1b51dbec69"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/4cbc07d1-2162-5fff-a4d8-960177fe35cd",
+              "sourceStep": "/api/3/workflow_steps/6a99ca5b-ed74-51dc-b80b-031c8a5b0371",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "554a24bf-9f0e-5055-8c56-db375830c8b2"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "c1217ed0-5b81-5849-93cb-798e76ecb5d6",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Microsoft Management Activity v2: List Subscriptions",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the List Subscriptions operation of the Microsoft Management Activity v2 connector and returns a readable summary. Inputs: none. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1796687260,
+          "collection": "/api/3/workflow_collections/a42e6ad9-62f9-5fac-a57c-127e13a8a445",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/27c52e64-55b7-53a3-85ce-400f7d2f8aa8",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "title": "Microsoft Management Activity v2: List Subscriptions",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "8b8ffdd1-dafe-5f0e-b4d9-13f93c2b3a67",
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "27c52e64-55b7-53a3-85ce-400f7d2f8aa8"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-management-activity-v2",
+                "operation": "list_subscriptions",
+                "version": "2.0.1",
+                "name": "Microsoft Management Activity v2",
+                "operationTitle": "List Subscriptions",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": "28b06533-9b53-4d71-bcb9-9702a782cb77"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "53309d6a-a6fd-500e-a605-f2fb332557a7"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "List Subscriptions result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "e84ebcef-0d85-5abc-bf81-c2b45f0b046f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "81c1d378-583f-533b-9940-76080a8ceddf"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/53309d6a-a6fd-500e-a605-f2fb332557a7",
+              "sourceStep": "/api/3/workflow_steps/27c52e64-55b7-53a3-85ce-400f7d2f8aa8",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c3097be8-6335-54d1-b01e-8aadffaab479"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/e84ebcef-0d85-5abc-bf81-c2b45f0b046f",
+              "sourceStep": "/api/3/workflow_steps/53309d6a-a6fd-500e-a605-f2fb332557a7",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a92123d9-ff94-5546-bc40-cd28163acacb"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/81c1d378-583f-533b-9940-76080a8ceddf",
+              "sourceStep": "/api/3/workflow_steps/e84ebcef-0d85-5abc-bf81-c2b45f0b046f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2280315d-3b6a-572c-bc0a-e9541f0eb5a4"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "9a7d5973-a9ed-544f-aea1-3755005fe860",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Microsoft Management Activity v2: Start Subscription",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Start Subscription operation of the Microsoft Management Activity v2 connector and returns a readable summary. Inputs: content_type. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "content_type"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796687260,
+          "collection": "/api/3/workflow_collections/a42e6ad9-62f9-5fac-a57c-127e13a8a445",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/2435f1c7-cd1a-5de9-a378-423c52fc23a3",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "content_type",
+                    "type": "string",
+                    "label": "Content Type",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Microsoft Management Activity v2: Start Subscription",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "b4932893-6474-51d3-8784-bee00ad22e43",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "content_type": "{{vars.request.data[\"content_type\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "2435f1c7-cd1a-5de9-a378-423c52fc23a3"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-management-activity-v2",
+                "operation": "start_subscription",
+                "params": {
+                  "content_type": "{{ vars.input.params.content_type }}"
+                },
+                "version": "2.0.1",
+                "name": "Microsoft Management Activity v2",
+                "operationTitle": "Start Subscription",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": "28b06533-9b53-4d71-bcb9-9702a782cb77"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "0821812f-8634-57fe-b12f-e88daaf6082b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Start Subscription result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "d9eb9bd3-f752-5c74-8495-243aa1b9d64c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "15868bf9-4122-5681-91fa-a151acd1f72a"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/0821812f-8634-57fe-b12f-e88daaf6082b",
+              "sourceStep": "/api/3/workflow_steps/2435f1c7-cd1a-5de9-a378-423c52fc23a3",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "cacb731b-aa1b-57b8-b801-fc2696cfa6f9"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/d9eb9bd3-f752-5c74-8495-243aa1b9d64c",
+              "sourceStep": "/api/3/workflow_steps/0821812f-8634-57fe-b12f-e88daaf6082b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e0a72c23-531d-5dad-aa9f-c2471a5bc528"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/15868bf9-4122-5681-91fa-a151acd1f72a",
+              "sourceStep": "/api/3/workflow_steps/d9eb9bd3-f752-5c74-8495-243aa1b9d64c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d54eb9a2-3665-5f8e-80a1-f96314e83d30"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "5acdad71-339e-524c-b043-ae79726bf68a",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Microsoft Management Activity v2: Stop Subscription",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Stop Subscription operation of the Microsoft Management Activity v2 connector and returns a readable summary. Inputs: content_type. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "content_type"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796687260,
+          "collection": "/api/3/workflow_collections/a42e6ad9-62f9-5fac-a57c-127e13a8a445",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/c6dae830-f54b-5b0c-ba04-38a742a94251",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "content_type",
+                    "type": "string",
+                    "label": "Content Type",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Microsoft Management Activity v2: Stop Subscription",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "cbd79723-e496-5b61-9a10-15d6668ee961",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "content_type": "{{vars.request.data[\"content_type\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "c6dae830-f54b-5b0c-ba04-38a742a94251"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-management-activity-v2",
+                "operation": "stop_subscription",
+                "params": {
+                  "content_type": "{{ vars.input.params.content_type }}"
+                },
+                "version": "2.0.1",
+                "name": "Microsoft Management Activity v2",
+                "operationTitle": "Stop Subscription",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": "28b06533-9b53-4d71-bcb9-9702a782cb77"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "3570902c-cfbc-54db-a2f6-671448e52e2b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Stop Subscription result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "f40dd405-0ddc-53c3-aa8d-06fb658609eb"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ed84583a-8e74-5d09-852b-e92ed7dced27"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/3570902c-cfbc-54db-a2f6-671448e52e2b",
+              "sourceStep": "/api/3/workflow_steps/c6dae830-f54b-5b0c-ba04-38a742a94251",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1318758c-6cfe-5f13-979f-0d0162112052"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/f40dd405-0ddc-53c3-aa8d-06fb658609eb",
+              "sourceStep": "/api/3/workflow_steps/3570902c-cfbc-54db-a2f6-671448e52e2b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3284a068-f547-5e76-98b2-923c431d43ab"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/ed84583a-8e74-5d09-852b-e92ed7dced27",
+              "sourceStep": "/api/3/workflow_steps/f40dd405-0ddc-53c3-aa8d-06fb658609eb",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "dbea2053-d4b7-557b-a9a9-c1aa22e48942"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "35781d62-f2ea-54d2-9f65-9eb90d222d13",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Microsoft Management Activity v2: List Available Content",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the List Available Content operation of the Microsoft Management Activity v2 connector and returns a readable summary. Inputs: content_type, start_time, end_time, limit. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "content_type",
+            "start_time",
+            "end_time",
+            "limit"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796687260,
+          "collection": "/api/3/workflow_collections/a42e6ad9-62f9-5fac-a57c-127e13a8a445",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/2571284c-0a63-59d4-8026-051631d19434",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "content_type",
+                    "type": "string",
+                    "label": "Content Type",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "start_time",
+                    "type": "string",
+                    "label": "Start Time",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "end_time",
+                    "type": "string",
+                    "label": "End Time",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "limit",
+                    "type": "integer",
+                    "label": "Limit",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Microsoft Management Activity v2: List Available Content",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "eac25d01-8171-5082-9c15-a05d1da0136d",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "content_type": "{{vars.request.data[\"content_type\"]}}",
+                      "start_time": "{{vars.request.data[\"start_time\"]}}",
+                      "end_time": "{{vars.request.data[\"end_time\"]}}",
+                      "limit": "{{vars.request.data[\"limit\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "2571284c-0a63-59d4-8026-051631d19434"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-management-activity-v2",
+                "operation": "list_content",
+                "params": {
+                  "content_type": "{{ vars.input.params.content_type }}",
+                  "start_time": "{{ vars.input.params.start_time }}",
+                  "end_time": "{{ vars.input.params.end_time }}",
+                  "limit": "{{ vars.input.params.limit }}"
+                },
+                "version": "2.0.1",
+                "name": "Microsoft Management Activity v2",
+                "operationTitle": "List Available Content",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": "28b06533-9b53-4d71-bcb9-9702a782cb77"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ae6a8512-326d-5122-a7aa-493c79a26dbb"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "List Available Content result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "822eccd6-5f4e-5d99-a2ed-3a192e79678e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "1aa95e50-7d66-54cf-b6c9-d0ae79f63fa9"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/ae6a8512-326d-5122-a7aa-493c79a26dbb",
+              "sourceStep": "/api/3/workflow_steps/2571284c-0a63-59d4-8026-051631d19434",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "09f27ba9-5865-53b5-9644-1cfaac65087c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/822eccd6-5f4e-5d99-a2ed-3a192e79678e",
+              "sourceStep": "/api/3/workflow_steps/ae6a8512-326d-5122-a7aa-493c79a26dbb",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "888cec57-b22c-51c8-8da5-960ac4441580"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/1aa95e50-7d66-54cf-b6c9-d0ae79f63fa9",
+              "sourceStep": "/api/3/workflow_steps/822eccd6-5f4e-5d99-a2ed-3a192e79678e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "003296e5-6022-5999-9c65-d6380ba32288"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "a62196cd-df86-5ac0-93dd-4b19216e771a",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Microsoft Management Activity v2: Get Content Blob",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Get Content Blob operation of the Microsoft Management Activity v2 connector and returns a readable summary. Inputs: content_uri. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "content_uri"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796687260,
+          "collection": "/api/3/workflow_collections/a42e6ad9-62f9-5fac-a57c-127e13a8a445",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/fb8364df-1db2-52b9-b295-0dd82989f614",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "content_uri",
+                    "type": "string",
+                    "label": "Content URI",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Microsoft Management Activity v2: Get Content Blob",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "2e3a904c-6048-5944-9f38-58f0a299a31e",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "content_uri": "{{vars.request.data[\"content_uri\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "fb8364df-1db2-52b9-b295-0dd82989f614"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-management-activity-v2",
+                "operation": "get_content",
+                "params": {
+                  "content_uri": "{{ vars.input.params.content_uri }}"
+                },
+                "version": "2.0.1",
+                "name": "Microsoft Management Activity v2",
+                "operationTitle": "Get Content Blob",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": "28b06533-9b53-4d71-bcb9-9702a782cb77"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "7128520f-5723-5192-ba49-f798e2af0b2a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Get Content Blob result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "ddfa1738-5798-5f95-b2c3-8a46f9a210c6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "0d938c22-73b5-5cd7-b850-613a80e6ee68"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/7128520f-5723-5192-ba49-f798e2af0b2a",
+              "sourceStep": "/api/3/workflow_steps/fb8364df-1db2-52b9-b295-0dd82989f614",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c9781e84-fff4-525d-94e4-f06e809972de"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/ddfa1738-5798-5f95-b2c3-8a46f9a210c6",
+              "sourceStep": "/api/3/workflow_steps/7128520f-5723-5192-ba49-f798e2af0b2a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "99c0f881-9a8d-588e-a80b-f7a8449a345f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/0d938c22-73b5-5cd7-b850-613a80e6ee68",
+              "sourceStep": "/api/3/workflow_steps/ddfa1738-5798-5f95-b2c3-8a46f9a210c6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "bd2dc046-a631-5a28-b843-b2abbeef9ea7"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "22307290-398e-5726-bf64-577313cb7802",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Microsoft Management Activity v2: Execute API Request",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Execute API Request operation of the Microsoft Management Activity v2 connector and returns a readable summary. Inputs: method, path, query, body. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "method",
+            "path",
+            "query",
+            "body"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796687260,
+          "collection": "/api/3/workflow_collections/a42e6ad9-62f9-5fac-a57c-127e13a8a445",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/37f92d78-068f-578f-af08-e733172602c5",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "method",
+                    "type": "string",
+                    "label": "Method",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "path",
+                    "type": "string",
+                    "label": "Path",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "query",
+                    "type": "string",
+                    "label": "Query",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "body",
+                    "type": "string",
+                    "label": "Body",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Microsoft Management Activity v2: Execute API Request",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "25547444-6214-5e6d-ad64-c39ec7e61f87",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "method": "{{vars.request.data[\"method\"]}}",
+                      "path": "{{vars.request.data[\"path\"]}}",
+                      "query": "{{vars.request.data[\"query\"]}}",
+                      "body": "{{vars.request.data[\"body\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "37f92d78-068f-578f-af08-e733172602c5"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-management-activity-v2",
+                "operation": "execute_api_request",
+                "params": {
+                  "method": "{{ vars.input.params.method }}",
+                  "path": "{{ vars.input.params.path }}",
+                  "query": "{{ vars.input.params.query }}",
+                  "body": "{{ vars.input.params.body }}"
+                },
+                "version": "2.0.1",
+                "name": "Microsoft Management Activity v2",
+                "operationTitle": "Execute API Request",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": "28b06533-9b53-4d71-bcb9-9702a782cb77"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "381181d5-25c1-5fab-8df8-afac21c416d3"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Execute API Request result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "23196f61-e755-516f-84a6-57773e46d41c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "00238785-d2ed-5cea-bf78-396df7f2a1c5"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/381181d5-25c1-5fab-8df8-afac21c416d3",
+              "sourceStep": "/api/3/workflow_steps/37f92d78-068f-578f-af08-e733172602c5",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f4418bd1-b77c-59c6-b1a8-36e3a2b65ba1"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/23196f61-e755-516f-84a6-57773e46d41c",
+              "sourceStep": "/api/3/workflow_steps/381181d5-25c1-5fab-8df8-afac21c416d3",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0eb9af2d-b6d7-5b78-8791-a037fd43c6f4"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/00238785-d2ed-5cea-bf78-396df7f2a1c5",
+              "sourceStep": "/api/3/workflow_steps/23196f61-e755-516f-84a6-57773e46d41c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "08768f83-5a9a-5fe8-85ad-91b7bb270795"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "78487cfa-3c04-5e57-9700-2bde9ec37a76",
           "owners": [],
           "isPrivate": false
         }
