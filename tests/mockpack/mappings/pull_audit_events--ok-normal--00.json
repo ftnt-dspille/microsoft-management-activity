@@ -1,0 +1,1626 @@
+{
+  "name": "pull_audit_events ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/7b5e151a-0dc4-50fd-b691-360f35f13756/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "650ab6b5-998a-50f0-ba7b-10d7c71b5dd0"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "pull_audit_events",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=dad70caa-d6ff-5f0d-91a5-5132280a09d1&client_secret=REDACTED&scope=https%3A%2F%2Fmanage.office.com%2F.default"
+      },
+      "host": "login",
+      "case_meta": {
+        "config": {
+          "tenant_id": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+          "client_id": "dad70caa-d6ff-5f0d-91a5-5132280a09d1",
+          "client_secret": "REDACTED",
+          "publisher_identifier": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+          "verify_ssl": true,
+          "timeout": 30,
+          "access_token": "REDACTED",
+          "expires_on": 1797611413.9324732
+        },
+        "params": {
+          "content_type": "Audit.AzureActiveDirectory",
+          "since": "1970-01-01T16:28:25Z",
+          "limit": 20
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "content_type": "Audit.AzureActiveDirectory",
+          "records": [
+            {
+              "CreationTime": "1970-01-01T00:14:42",
+              "Id": "4f529e01-86cd-5b00-9b87-3ace6a700aa8",
+              "Operation": "UserLoggedIn",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 0,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "2607:fb90:d92b:f0fd:edda:8193:4e7a:4055",
+              "ObjectId": "00000003-0000-0000-c000-000000000000",
+              "UserId": "user-66dd6ad2@example.com",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Redirect"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/156.0.8078.151 Mobile/15E148 Safari/604.1"
+                },
+                {
+                  "Name": "UserAuthenticationMethod",
+                  "Value": "67108864"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "Login:login"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                },
+                {
+                  "ID": "user-66dd6ad2@example.com",
+                  "Type": 5
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "2607:fb90:d92b:f0fd:edda:8193:4e7a:4055",
+              "InterSystemsId": "38ff5a59-9d56-5108-8aad-70f4cc79d687",
+              "IntraSystemId": "4f529e01-86cd-5b00-9b87-3ace6a700aa8",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "00000003-0000-0000-c000-000000000000",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "2a2c2107-5043-54bc-9cdf-2c7c6944cc8b",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "Ios 27.2.1"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                },
+                {
+                  "Name": "SessionId",
+                  "Value": "248a4cca-7d1c-5ebc-b948-d0eb584523dc"
+                }
+              ],
+              "ErrorNumber": "0"
+            },
+            {
+              "CreationTime": "1970-01-01T00:15:06",
+              "Id": "842a5348-2496-56c5-a151-b7bf5e7fa62c",
+              "Operation": "UserLoggedIn",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 0,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "2607:fb90:d92b:f0fd:edda:8193:4e7a:4055",
+              "ObjectId": "00000003-0000-0000-c000-000000000000",
+              "UserId": "user-66dd6ad2@example.com",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Redirect"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/156.0.8078.151 Mobile/15E148 Safari/604.1"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "Login:reprocess"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                },
+                {
+                  "ID": "user-66dd6ad2@example.com",
+                  "Type": 5
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "2607:fb90:d92b:f0fd:edda:8193:4e7a:4055",
+              "InterSystemsId": "38ff5a59-9d56-5108-8aad-70f4cc79d687",
+              "IntraSystemId": "842a5348-2496-56c5-a151-b7bf5e7fa62c",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "00000003-0000-0000-c000-000000000000",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "2a2c2107-5043-54bc-9cdf-2c7c6944cc8b",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "Ios 27.2.1"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                },
+                {
+                  "Name": "SessionId",
+                  "Value": "248a4cca-7d1c-5ebc-b948-d0eb584523dc"
+                }
+              ],
+              "ErrorNumber": "0"
+            },
+            {
+              "CreationTime": "1970-01-01T00:15:42",
+              "Id": "1f093e01-34c9-59f3-88da-d914fc318848",
+              "Operation": "UserLoggedIn",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 0,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "2607:fb90:d92b:f0fd:edda:8193:4e7a:4055",
+              "ObjectId": "00000003-0000-0000-c000-000000000000",
+              "UserId": "user-66dd6ad2@example.com",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Success"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/156.0.8078.151 Mobile/15E148 Safari/604.1"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "Login:reprocess"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                },
+                {
+                  "ID": "user-66dd6ad2@example.com",
+                  "Type": 5
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "2607:fb90:d92b:f0fd:edda:8193:4e7a:4055",
+              "InterSystemsId": "512ad9f1-447e-527f-a63b-e6c708bdf0bd",
+              "IntraSystemId": "1f093e01-34c9-59f3-88da-d914fc318848",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "00000003-0000-0000-c000-000000000000",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "ef8d0f07-6991-5c23-b535-9261238a9878",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "Ios 27.2.1"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                },
+                {
+                  "Name": "SessionId",
+                  "Value": "248a4cca-7d1c-5ebc-b948-d0eb584523dc"
+                }
+              ],
+              "ErrorNumber": "0"
+            },
+            {
+              "CreationTime": "1970-01-01T02:48:19",
+              "Id": "8ee42941-7573-5318-aa6a-c2ee1780f935",
+              "Operation": "UserLoggedIn",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 0,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "198.51.100.92",
+              "ObjectId": "c1637a51-185a-5d3b-8fee-a9dc06dc1544",
+              "UserId": "user-66dd6ad2@example.com",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Redirect"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/198.51.100.39 Safari/537.36"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "Kmsi:kmsi"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                },
+                {
+                  "ID": "user-66dd6ad2@example.com",
+                  "Type": 5
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "198.51.100.92",
+              "InterSystemsId": "2f10a037-f038-5d21-9581-bc5b9b8c649c",
+              "IntraSystemId": "8ee42941-7573-5318-aa6a-c2ee1780f935",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "c1637a51-185a-5d3b-8fee-a9dc06dc1544",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "992a0f79-4d34-5bae-b835-fa6820500720",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "MacOs"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                },
+                {
+                  "Name": "SessionId",
+                  "Value": "6ea8bdc0-1243-5df4-8f5f-5ad26d44ba2a"
+                }
+              ],
+              "ErrorNumber": "0"
+            },
+            {
+              "CreationTime": "1970-01-01T01:48:27",
+              "Id": "87545b8d-3873-5fbd-82d1-ba72e0eada30",
+              "Operation": "UserLoggedIn",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 0,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "198.51.100.92",
+              "ObjectId": "c1637a51-185a-5d3b-8fee-a9dc06dc1544",
+              "UserId": "user-66dd6ad2@example.com",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Redirect"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/198.51.100.186 Safari/537.36"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "OAuth2:Authorize"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                },
+                {
+                  "ID": "user-66dd6ad2@example.com",
+                  "Type": 5
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "198.51.100.92",
+              "InterSystemsId": "d880048c-b0a1-50aa-bcd3-962ed7dc57a0",
+              "IntraSystemId": "87545b8d-3873-5fbd-82d1-ba72e0eada30",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "c1637a51-185a-5d3b-8fee-a9dc06dc1544",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "992a0f79-4d34-5bae-b835-fa6820500720",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "MacOs"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                },
+                {
+                  "Name": "SessionId",
+                  "Value": "e55151c0-65a2-500f-857e-95f509896d47"
+                }
+              ],
+              "ErrorNumber": "0"
+            },
+            {
+              "CreationTime": "1970-01-01T02:48:07",
+              "Id": "730c025c-7943-5988-b99f-5a7c40410ea3",
+              "Operation": "Update user.",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 8,
+              "ResultStatus": "Success",
+              "UserKey": "Not Available",
+              "UserType": 4,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ObjectId": "user-66dd6ad2@example.com",
+              "UserId": "ServicePrincipal_b5acdf32-4796-5376-b710-a14dc8e9334d",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "additionalDetails",
+                  "Value": "{\"UserType\":\"Member\"}"
+                },
+                {
+                  "Name": "extendedAuditEventCategory",
+                  "Value": "User"
+                }
+              ],
+              "ModifiedProperties": [
+                {
+                  "Name": "StrongAuthenticationPhoneAppDetail",
+                  "NewValue": "[\r\n  {\r\n    \"DeviceName\": \"NO_DEVICE\",\r\n    \"DeviceToken\": \"NO_DEVICE_TOKEN\",\r\n    \"DeviceTag\": \"SoftwareTokenActivated\",\r\n    \"PhoneAppVersion\": \"NO_PHONE_APP_VERSION\",\r\n    \"OathTokenTimeDrift\": 0,\r\n    \"DeviceId\": \"00000000-0000-0000-0000-000000000000\",\r\n    \"Id\": \"32a7ce7b-3f71-5469-97a8-22b5e94351d5\",\r\n    \"TimeInterval\": 0,\r\n    \"AuthenticationType\": 2,\r\n    \"NotificationType\": 1,\r\n    \"LastAuthenticatedTimestamp\": \"1970-01-01T02:48:07.3904521Z\",\r\n    \"AuthenticatorFlavor\": \"Authenticator\",\r\n    \"HashFunction\": \"hmacsha1\",\r\n    \"TenantDeviceId\": null,\r\n    \"SecuredPartitionId\": 20168,\r\n    \"SecuredKeyId\": 7\r\n  }\r\n]",
+                  "OldValue": "[\r\n  {\r\n    \"DeviceName\": \"NO_DEVICE\",\r\n    \"DeviceToken\": \"NO_DEVICE_TOKEN\",\r\n    \"DeviceTag\": \"SoftwareTokenActivated\",\r\n    \"PhoneAppVersion\": \"NO_PHONE_APP_VERSION\",\r\n    \"OathTokenTimeDrift\": 0,\r\n    \"DeviceId\": \"00000000-0000-0000-0000-000000000000\",\r\n    \"Id\": \"32a7ce7b-3f71-5469-97a8-22b5e94351d5\",\r\n    \"TimeInterval\": 0,\r\n    \"AuthenticationType\": 2,\r\n    \"NotificationType\": 1,\r\n    \"LastAuthenticatedTimestamp\": \"1970-01-01T01:17:22.1471715Z\",\r\n    \"AuthenticatorFlavor\": \"Authenticator\",\r\n    \"HashFunction\": \"hmacsha1\",\r\n    \"TenantDeviceId\": null,\r\n    \"SecuredPartitionId\": 20168,\r\n    \"SecuredKeyId\": 7\r\n  }\r\n]"
+                },
+                {
+                  "Name": "Included Updated Properties",
+                  "NewValue": "StrongAuthenticationPhoneAppDetail",
+                  "OldValue": ""
+                },
+                {
+                  "Name": "TargetId.UserType",
+                  "NewValue": "Member",
+                  "OldValue": ""
+                }
+              ],
+              "Actor": [
+                {
+                  "ID": "Azure MFA StrongAuthenticationService",
+                  "Type": 1
+                },
+                {
+                  "ID": "15da1ab4-a85d-54cb-8d55-bae301443156",
+                  "Type": 2
+                },
+                {
+                  "ID": "ServicePrincipal_b5acdf32-4796-5376-b710-a14dc8e9334d",
+                  "Type": 2
+                },
+                {
+                  "ID": "b5acdf32-4796-5376-b710-a14dc8e9334d",
+                  "Type": 2
+                },
+                {
+                  "ID": "ServicePrincipal",
+                  "Type": 2
+                },
+                {
+                  "ID": "NotAgentic",
+                  "Type": 2
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "InterSystemsId": "34d65dd3-9309-511b-ade5-bf4ac906c2d5",
+              "IntraSystemId": "00000000-0000-0000-0000-000000000000",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "User_b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 2
+                },
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 2
+                },
+                {
+                  "ID": "User",
+                  "Type": 2
+                },
+                {
+                  "ID": "NotAgentic",
+                  "Type": 2
+                },
+                {
+                  "ID": "user-66dd6ad2@example.com",
+                  "Type": 5
+                },
+                {
+                  "ID": "1003200670BE4AB8",
+                  "Type": 3
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756"
+            },
+            {
+              "CreationTime": "1970-01-01T02:48:07",
+              "Id": "a734f8b6-d81b-5cad-b26f-7f27234cddf7",
+              "Operation": "UserLoggedIn",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 4,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "198.51.100.92",
+              "ObjectId": "c1637a51-185a-5d3b-8fee-a9dc06dc1544",
+              "UserId": "Not Available",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Success"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/198.51.100.39 Safari/537.36"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "SAS:EndAuth"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "198.51.100.92",
+              "InterSystemsId": "2f10a037-f038-5d21-9581-bc5b9b8c649c",
+              "IntraSystemId": "a734f8b6-d81b-5cad-b26f-7f27234cddf7",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "c1637a51-185a-5d3b-8fee-a9dc06dc1544",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "992a0f79-4d34-5bae-b835-fa6820500720",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "OSX"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                }
+              ],
+              "ErrorNumber": "0"
+            },
+            {
+              "CreationTime": "1970-01-01T02:47:41",
+              "Id": "a734f8b6-d81b-5cad-b26f-7f27234cddf7",
+              "Operation": "UserLoginFailed",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 0,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "198.51.100.92",
+              "ObjectId": "c1637a51-185a-5d3b-8fee-a9dc06dc1544",
+              "UserId": "user-66dd6ad2@example.com",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Success"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/198.51.100.39 Safari/537.36"
+                },
+                {
+                  "Name": "UserAuthenticationMethod",
+                  "Value": "1"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "Login:login"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                },
+                {
+                  "ID": "user-66dd6ad2@example.com",
+                  "Type": 5
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "198.51.100.92",
+              "InterSystemsId": "2f10a037-f038-5d21-9581-bc5b9b8c649c",
+              "IntraSystemId": "a734f8b6-d81b-5cad-b26f-7f27234cddf7",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "c1637a51-185a-5d3b-8fee-a9dc06dc1544",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "992a0f79-4d34-5bae-b835-fa6820500720",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "MacOs"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                },
+                {
+                  "Name": "SessionId",
+                  "Value": "6ea8bdc0-1243-5df4-8f5f-5ad26d44ba2a"
+                }
+              ],
+              "ErrorNumber": "50074",
+              "LogonError": "UserStrongAuthClientAuthNRequiredInterrupt"
+            },
+            {
+              "CreationTime": "1970-01-01T02:48:07",
+              "Id": "a734f8b6-d81b-5cad-b26f-7f27234cddf7",
+              "Operation": "UserLoggedIn",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 0,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "198.51.100.92",
+              "ObjectId": "c1637a51-185a-5d3b-8fee-a9dc06dc1544",
+              "UserId": "user-66dd6ad2@example.com",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Success"
+                },
+                {
+                  "Name": "KeepMeSignedIn",
+                  "Value": "true"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/198.51.100.39 Safari/537.36"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "SAS:ProcessAuth"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                },
+                {
+                  "ID": "user-66dd6ad2@example.com",
+                  "Type": 5
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "198.51.100.92",
+              "InterSystemsId": "2f10a037-f038-5d21-9581-bc5b9b8c649c",
+              "IntraSystemId": "a734f8b6-d81b-5cad-b26f-7f27234cddf7",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "c1637a51-185a-5d3b-8fee-a9dc06dc1544",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "992a0f79-4d34-5bae-b835-fa6820500720",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "MacOs"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                },
+                {
+                  "Name": "SessionId",
+                  "Value": "6ea8bdc0-1243-5df4-8f5f-5ad26d44ba2a"
+                }
+              ],
+              "ErrorNumber": "50140"
+            },
+            {
+              "CreationTime": "1970-01-01T02:47:46",
+              "Id": "a734f8b6-d81b-5cad-b26f-7f27234cddf7",
+              "Operation": "UserLoggedIn",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 4,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "198.51.100.92",
+              "ObjectId": "c1637a51-185a-5d3b-8fee-a9dc06dc1544",
+              "UserId": "Not Available",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Success"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/198.51.100.39 Safari/537.36"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "SAS:BeginAuth"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "198.51.100.92",
+              "InterSystemsId": "2f10a037-f038-5d21-9581-bc5b9b8c649c",
+              "IntraSystemId": "a734f8b6-d81b-5cad-b26f-7f27234cddf7",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "c1637a51-185a-5d3b-8fee-a9dc06dc1544",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "992a0f79-4d34-5bae-b835-fa6820500720",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "OSX"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                }
+              ],
+              "ErrorNumber": "0"
+            },
+            {
+              "CreationTime": "1970-01-01T02:52:45",
+              "Id": "ec5fc78b-e40d-5aab-a011-903cc7aa2b7b",
+              "Operation": "UserLoggedIn",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 0,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "198.51.100.92",
+              "ObjectId": "00000003-0000-0000-c000-000000000000",
+              "UserId": "user-66dd6ad2@example.com",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Redirect"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/198.51.100.39 Safari/537.36"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "OAuth2:Authorize"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                },
+                {
+                  "ID": "user-66dd6ad2@example.com",
+                  "Type": 5
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "198.51.100.92",
+              "InterSystemsId": "1fb1ff37-d639-5e39-b861-adc72c2bd279",
+              "IntraSystemId": "ec5fc78b-e40d-5aab-a011-903cc7aa2b7b",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "00000003-0000-0000-c000-000000000000",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "8c3623f3-b52a-536f-a0ff-2c60ec7b9b43",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "MacOs"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                },
+                {
+                  "Name": "SessionId",
+                  "Value": "6ea8bdc0-1243-5df4-8f5f-5ad26d44ba2a"
+                }
+              ],
+              "ErrorNumber": "0"
+            },
+            {
+              "CreationTime": "1970-01-01T02:52:45",
+              "Id": "abe9a74f-e2d7-5578-82df-b3475c232149",
+              "Operation": "UserLoggedIn",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 0,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "198.51.100.92",
+              "ObjectId": "00000003-0000-0000-c000-000000000000",
+              "UserId": "user-66dd6ad2@example.com",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Redirect"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/198.51.100.39 Safari/537.36"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "OAuth2:Authorize"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                },
+                {
+                  "ID": "user-66dd6ad2@example.com",
+                  "Type": 5
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "198.51.100.92",
+              "InterSystemsId": "08654caf-fade-564e-8035-bd85899ee8db",
+              "IntraSystemId": "abe9a74f-e2d7-5578-82df-b3475c232149",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "00000003-0000-0000-c000-000000000000",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "8c3623f3-b52a-536f-a0ff-2c60ec7b9b43",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "MacOs"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                },
+                {
+                  "Name": "SessionId",
+                  "Value": "6ea8bdc0-1243-5df4-8f5f-5ad26d44ba2a"
+                }
+              ],
+              "ErrorNumber": "0"
+            },
+            {
+              "CreationTime": "1970-01-01T02:47:46",
+              "Id": "a734f8b6-d81b-5cad-b26f-7f27234cddf7",
+              "Operation": "UserLoggedIn",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 4,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "198.51.100.92",
+              "ObjectId": "c1637a51-185a-5d3b-8fee-a9dc06dc1544",
+              "UserId": "Not Available",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Success"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/198.51.100.39 Safari/537.36"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "SAS:BeginAuth"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "198.51.100.92",
+              "InterSystemsId": "2f10a037-f038-5d21-9581-bc5b9b8c649c",
+              "IntraSystemId": "a734f8b6-d81b-5cad-b26f-7f27234cddf7",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "c1637a51-185a-5d3b-8fee-a9dc06dc1544",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "992a0f79-4d34-5bae-b835-fa6820500720",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "OSX"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                }
+              ],
+              "ErrorNumber": "0"
+            },
+            {
+              "CreationTime": "1970-01-01T02:53:24",
+              "Id": "1a44f1d1-3892-54c8-a6e0-2d7feba7cfd4",
+              "Operation": "UserLoggedIn",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 0,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "198.51.100.92",
+              "ObjectId": "00000003-0000-0000-c000-000000000000",
+              "UserId": "user-66dd6ad2@example.com",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Redirect"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/198.51.100.39 Safari/537.36"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "OAuth2:Authorize"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                },
+                {
+                  "ID": "user-66dd6ad2@example.com",
+                  "Type": 5
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "198.51.100.92",
+              "InterSystemsId": "59cf1d66-af82-5654-b009-392af5336e62",
+              "IntraSystemId": "1a44f1d1-3892-54c8-a6e0-2d7feba7cfd4",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "00000003-0000-0000-c000-000000000000",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "8c3623f3-b52a-536f-a0ff-2c60ec7b9b43",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "MacOs"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                },
+                {
+                  "Name": "SessionId",
+                  "Value": "6ea8bdc0-1243-5df4-8f5f-5ad26d44ba2a"
+                }
+              ],
+              "ErrorNumber": "0"
+            },
+            {
+              "CreationTime": "1970-01-01T02:52:39",
+              "Id": "b4e877bc-779e-5d84-844f-026fb206caf0",
+              "Operation": "UserLoggedIn",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 0,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "198.51.100.92",
+              "ObjectId": "00000003-0000-0000-c000-000000000000",
+              "UserId": "user-66dd6ad2@example.com",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Success"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/198.51.100.39 Safari/537.36"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "Login:reprocess"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                },
+                {
+                  "ID": "user-66dd6ad2@example.com",
+                  "Type": 5
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "198.51.100.92",
+              "InterSystemsId": "7cfcf854-e4b4-5f9e-9d7f-fcdf487a33ad",
+              "IntraSystemId": "b4e877bc-779e-5d84-844f-026fb206caf0",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "00000003-0000-0000-c000-000000000000",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "ef8d0f07-6991-5c23-b535-9261238a9878",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "MacOs"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                },
+                {
+                  "Name": "SessionId",
+                  "Value": "6ea8bdc0-1243-5df4-8f5f-5ad26d44ba2a"
+                }
+              ],
+              "ErrorNumber": "0"
+            },
+            {
+              "CreationTime": "1970-01-01T02:52:45",
+              "Id": "6b90415d-dc8a-57e6-b36e-5116e5040ec7",
+              "Operation": "UserLoggedIn",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 0,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "198.51.100.92",
+              "ObjectId": "bfd850f6-2ff0-5901-9eb0-1c7adc3206e5",
+              "UserId": "user-66dd6ad2@example.com",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Redirect"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/198.51.100.39 Safari/537.36"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "OAuth2:Authorize"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                },
+                {
+                  "ID": "user-66dd6ad2@example.com",
+                  "Type": 5
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "198.51.100.92",
+              "InterSystemsId": "08adcd47-690f-5f2c-bbe9-1e7a7fd6eb18",
+              "IntraSystemId": "6b90415d-dc8a-57e6-b36e-5116e5040ec7",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "bfd850f6-2ff0-5901-9eb0-1c7adc3206e5",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "8c3623f3-b52a-536f-a0ff-2c60ec7b9b43",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "MacOs"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                },
+                {
+                  "Name": "SessionId",
+                  "Value": "6ea8bdc0-1243-5df4-8f5f-5ad26d44ba2a"
+                }
+              ],
+              "ErrorNumber": "0"
+            },
+            {
+              "CreationTime": "1970-01-01T02:53:41",
+              "Id": "85e25150-3dad-55fa-83d5-018244f5dff2",
+              "Operation": "UserLoggedIn",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 0,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "198.51.100.92",
+              "ObjectId": "00000003-0000-0000-c000-000000000000",
+              "UserId": "user-66dd6ad2@example.com",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Redirect"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/198.51.100.39 Safari/537.36"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "OAuth2:Authorize"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                },
+                {
+                  "ID": "user-66dd6ad2@example.com",
+                  "Type": 5
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "198.51.100.92",
+              "InterSystemsId": "c90286f3-df9e-51ac-98be-7b1069353a70",
+              "IntraSystemId": "85e25150-3dad-55fa-83d5-018244f5dff2",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "00000003-0000-0000-c000-000000000000",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "8c3623f3-b52a-536f-a0ff-2c60ec7b9b43",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "MacOs"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                },
+                {
+                  "Name": "SessionId",
+                  "Value": "6ea8bdc0-1243-5df4-8f5f-5ad26d44ba2a"
+                }
+              ],
+              "ErrorNumber": "0"
+            },
+            {
+              "CreationTime": "1970-01-01T02:53:41",
+              "Id": "a06339c2-d3d6-58e5-9e78-bad90fb9df9d",
+              "Operation": "UserLoggedIn",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 0,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "198.51.100.92",
+              "ObjectId": "bfd850f6-2ff0-5901-9eb0-1c7adc3206e5",
+              "UserId": "user-66dd6ad2@example.com",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Redirect"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/198.51.100.39 Safari/537.36"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "OAuth2:Authorize"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                },
+                {
+                  "ID": "user-66dd6ad2@example.com",
+                  "Type": 5
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "198.51.100.92",
+              "InterSystemsId": "011f7f41-30d7-5de6-b3de-f56e310c3531",
+              "IntraSystemId": "a06339c2-d3d6-58e5-9e78-bad90fb9df9d",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "bfd850f6-2ff0-5901-9eb0-1c7adc3206e5",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "8c3623f3-b52a-536f-a0ff-2c60ec7b9b43",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "MacOs"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                },
+                {
+                  "Name": "SessionId",
+                  "Value": "6ea8bdc0-1243-5df4-8f5f-5ad26d44ba2a"
+                }
+              ],
+              "ErrorNumber": "0"
+            },
+            {
+              "CreationTime": "1970-01-01T02:53:24",
+              "Id": "f625b7a1-4bab-52f9-aa91-88243d5818be",
+              "Operation": "UserLoggedIn",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 0,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "198.51.100.92",
+              "ObjectId": "bfd850f6-2ff0-5901-9eb0-1c7adc3206e5",
+              "UserId": "user-66dd6ad2@example.com",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Redirect"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/198.51.100.39 Safari/537.36"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "OAuth2:Authorize"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                },
+                {
+                  "ID": "user-66dd6ad2@example.com",
+                  "Type": 5
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "198.51.100.92",
+              "InterSystemsId": "eb8ebbd8-fe78-52f6-a1cf-a26186367454",
+              "IntraSystemId": "f625b7a1-4bab-52f9-aa91-88243d5818be",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "bfd850f6-2ff0-5901-9eb0-1c7adc3206e5",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "8c3623f3-b52a-536f-a0ff-2c60ec7b9b43",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "MacOs"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                },
+                {
+                  "Name": "SessionId",
+                  "Value": "6ea8bdc0-1243-5df4-8f5f-5ad26d44ba2a"
+                }
+              ],
+              "ErrorNumber": "0"
+            },
+            {
+              "CreationTime": "1970-01-01T02:53:41",
+              "Id": "7db91193-b534-544b-9695-2e59cd906329",
+              "Operation": "UserLoggedIn",
+              "OrganizationId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "RecordType": 15,
+              "ResultStatus": "Success",
+              "UserKey": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+              "UserType": 0,
+              "Version": 1,
+              "Workload": "AzureActiveDirectory",
+              "ClientIP": "198.51.100.92",
+              "ObjectId": "00000003-0000-0000-c000-000000000000",
+              "UserId": "user-66dd6ad2@example.com",
+              "AzureActiveDirectoryEventType": 1,
+              "ExtendedProperties": [
+                {
+                  "Name": "ResultStatusDetail",
+                  "Value": "Redirect"
+                },
+                {
+                  "Name": "UserAgent",
+                  "Value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/198.51.100.39 Safari/537.36"
+                },
+                {
+                  "Name": "RequestType",
+                  "Value": "OAuth2:Authorize"
+                }
+              ],
+              "ModifiedProperties": [],
+              "Actor": [
+                {
+                  "ID": "b83b0517-dc57-5663-9b61-06e0bfd66bce",
+                  "Type": 0
+                },
+                {
+                  "ID": "user-66dd6ad2@example.com",
+                  "Type": 5
+                }
+              ],
+              "ActorContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ActorIpAddress": "198.51.100.92",
+              "InterSystemsId": "e7024085-fff4-5277-a5b9-9815ba88f576",
+              "IntraSystemId": "7db91193-b534-544b-9695-2e59cd906329",
+              "SupportTicketId": "",
+              "Target": [
+                {
+                  "ID": "00000003-0000-0000-c000-000000000000",
+                  "Type": 0
+                }
+              ],
+              "TargetContextId": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+              "ApplicationId": "8c3623f3-b52a-536f-a0ff-2c60ec7b9b43",
+              "DeviceProperties": [
+                {
+                  "Name": "OS",
+                  "Value": "MacOs"
+                },
+                {
+                  "Name": "BrowserType",
+                  "Value": "Chrome"
+                },
+                {
+                  "Name": "IsCompliant",
+                  "Value": "False"
+                },
+                {
+                  "Name": "IsCompliantAndManaged",
+                  "Value": "False"
+                },
+                {
+                  "Name": "SessionId",
+                  "Value": "6ea8bdc0-1243-5df4-8f5f-5ad26d44ba2a"
+                }
+              ],
+              "ErrorNumber": "0"
+            }
+          ],
+          "count": 20,
+          "blobs_fetched": 1,
+          "windows": 1,
+          "window_start": "1970-01-01T16:28:25",
+          "window_end": "1970-01-01T15:30:14",
+          "truncated": false
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "pull_audit_events--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

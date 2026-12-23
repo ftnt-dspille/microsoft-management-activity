@@ -1,0 +1,71 @@
+{
+  "name": "list_content err-401 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/7b5e151a-0dc4-50fd-b691-360f35f13756/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "3ee7437b-e570-598f-9661-2a55bf790d7b"
+    },
+    "jsonBody": {
+      "error": "invalid_client",
+      "error_description": "AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app 'dad70caa-d6ff-5f0d-91a5-5132280a09d1'. Trace ID: 3ee7437b-e570-598f-9661-2a55bf790d7b Correlation ID: aa208c5c-e018-5dc9-863f-03448c7ba33b Timestamp: 1970-01-01 15:30:10Z",
+      "error_codes": [
+        7000215
+      ],
+      "timestamp": "1970-01-01 15:30:10Z",
+      "trace_id": "3ee7437b-e570-598f-9661-2a55bf790d7b",
+      "correlation_id": "aa208c5c-e018-5dc9-863f-03448c7ba33b",
+      "error_uri": "{{pack.base_url}}/login/error?code=7000215"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_content",
+      "case": "err-401",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=dad70caa-d6ff-5f0d-91a5-5132280a09d1&client_secret=REDACTED&scope=https%3A%2F%2Fmanage.office.com%2F.default"
+      },
+      "host": "login",
+      "case_meta": {
+        "config": {
+          "tenant_id": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+          "client_id": "dad70caa-d6ff-5f0d-91a5-5132280a09d1",
+          "client_secret": "REDACTED",
+          "publisher_identifier": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+          "verify_ssl": true,
+          "timeout": 30
+        },
+        "params": {
+          "content_type": "Audit.SharePoint",
+          "start_time": "1970-01-01T16:28:25Z",
+          "end_time": "1970-01-01T15:28:25Z"
+        },
+        "variant": "401",
+        "data_class": "tenant",
+        "note": "Wrong client secret on purpose.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Entra ID rejected the client credentials (401): AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app 'dad70caa-d6ff-5f0d-91a5-5132280a09d1'. Trace ID: 3ee7437b-e570-598f-9661-2a55bf790d7b Correlation ID: 0772461f-54f4-4e25-8a18-67"
+        }
+      }
+    }
+  }
+}

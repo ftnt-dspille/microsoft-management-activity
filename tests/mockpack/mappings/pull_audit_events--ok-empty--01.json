@@ -1,0 +1,55 @@
+{
+  "name": "pull_audit_events ok-empty step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/v1.0/7b5e151a-0dc4-50fd-b691-360f35f13756/activity/feed/subscriptions/content",
+    "queryParameters": {
+      "contentType": {
+        "equalTo": "Audit.SharePoint"
+      },
+      "startTime": {
+        "equalTo": "1970-01-01T15:27:25"
+      },
+      "endTime": {
+        "equalTo": "1970-01-01T15:28:25"
+      },
+      "PublisherIdentifier": {
+        "equalTo": "7b5e151a-0dc4-50fd-b691-360f35f13756"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "jsonBody": []
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "pull_audit_events",
+      "case": "ok-empty",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "contentType": "Audit.SharePoint",
+          "startTime": "1970-01-01T15:27:25",
+          "endTime": "1970-01-01T15:28:25",
+          "PublisherIdentifier": "7b5e151a-0dc4-50fd-b691-360f35f13756"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "manage"
+    }
+  },
+  "scenarioName": "pull_audit_events--ok-empty",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

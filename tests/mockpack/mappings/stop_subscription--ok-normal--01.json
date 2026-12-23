@@ -1,0 +1,43 @@
+{
+  "name": "stop_subscription ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/api/v1.0/5c69158a-5cf6-5454-a917-3842bff7700a/activity/feed/subscriptions/stop",
+    "queryParameters": {
+      "contentType": {
+        "equalTo": "Audit.General"
+      },
+      "PublisherIdentifier": {
+        "equalTo": "5c69158a-5cf6-5454-a917-3842bff7700a"
+      }
+    }
+  },
+  "response": {
+    "status": 204
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "stop_subscription",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "contentType": "Audit.General",
+          "PublisherIdentifier": "5c69158a-5cf6-5454-a917-3842bff7700a"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "manage"
+    }
+  },
+  "scenarioName": "stop_subscription--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

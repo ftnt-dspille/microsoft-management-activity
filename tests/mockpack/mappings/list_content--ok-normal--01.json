@@ -1,0 +1,66 @@
+{
+  "name": "list_content ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/v1.0/7b5e151a-0dc4-50fd-b691-360f35f13756/activity/feed/subscriptions/content",
+    "queryParameters": {
+      "contentType": {
+        "equalTo": "Audit.SharePoint"
+      },
+      "startTime": {
+        "equalTo": "1970-01-01T16:28:25"
+      },
+      "endTime": {
+        "equalTo": "1970-01-01T15:28:25"
+      },
+      "PublisherIdentifier": {
+        "equalTo": "7b5e151a-0dc4-50fd-b691-360f35f13756"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "jsonBody": [
+      {
+        "contentUri": "{{pack.base_url}}/manage/api/v1.0/7b5e151a-0dc4-50fd-b691-360f35f13756/activity/feed/audit/20261217170028753032976$20261218144226508083634$audit_sharepoint$Audit_SharePoint$na0051",
+        "contentId": "20261217170028753032976$20261218144226508083634$audit_sharepoint$Audit_SharePoint$na0051",
+        "contentType": "Audit.SharePoint",
+        "contentCreated": "1970-01-01T14:42:26.508Z",
+        "contentExpiration": "1970-01-01T17:00:28.753Z"
+      }
+    ],
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_content",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "contentType": "Audit.SharePoint",
+          "startTime": "1970-01-01T16:28:25",
+          "endTime": "1970-01-01T15:28:25",
+          "PublisherIdentifier": "7b5e151a-0dc4-50fd-b691-360f35f13756"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "manage"
+    }
+  },
+  "scenarioName": "list_content--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

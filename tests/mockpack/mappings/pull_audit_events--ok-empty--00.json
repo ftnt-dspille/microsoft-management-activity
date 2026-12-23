@@ -1,0 +1,74 @@
+{
+  "name": "pull_audit_events ok-empty step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/7b5e151a-0dc4-50fd-b691-360f35f13756/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "a6db08f6-b003-5531-996b-51497531571d"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "pull_audit_events",
+      "case": "ok-empty",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=dad70caa-d6ff-5f0d-91a5-5132280a09d1&client_secret=REDACTED&scope=https%3A%2F%2Fmanage.office.com%2F.default"
+      },
+      "host": "login",
+      "case_meta": {
+        "config": {
+          "tenant_id": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+          "client_id": "dad70caa-d6ff-5f0d-91a5-5132280a09d1",
+          "client_secret": "REDACTED",
+          "publisher_identifier": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+          "verify_ssl": true,
+          "timeout": 30,
+          "access_token": "REDACTED",
+          "expires_on": 1797611417.406004
+        },
+        "params": {
+          "content_type": "Audit.SharePoint",
+          "since": "1970-01-01T15:27:25Z",
+          "until": "1970-01-01T15:28:25Z"
+        },
+        "variant": "empty",
+        "data_class": "tenant",
+        "note": "A one minute window with no audit content.",
+        "result": {
+          "content_type": "Audit.SharePoint",
+          "records": [],
+          "count": 0,
+          "blobs_fetched": 0,
+          "windows": 1,
+          "window_start": "1970-01-01T15:27:25",
+          "window_end": "1970-01-01T15:28:25",
+          "truncated": false
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "pull_audit_events--ok-empty",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

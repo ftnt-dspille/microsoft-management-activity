@@ -13,7 +13,7 @@
 #
 # connectors: microsoft-management-activity-v2 (config: M365 Lab Management Activity)
 
-collection: Sample - Microsoft Management Activity v2 - 2.0.2
+collection: Sample - Microsoft Management Activity v2 - 2.0.3
 description: >-
   Audit-driven detections over the Office 365 Management Activity feed: pull the
   SharePoint and Exchange audit records since a time and raise one alert when they

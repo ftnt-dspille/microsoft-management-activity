@@ -1,0 +1,52 @@
+{
+  "name": "start_subscription err-403 step 3",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/api/v1.0/7b5e151a-0dc4-50fd-b691-360f35f13756/activity/feed/subscriptions/start",
+    "queryParameters": {
+      "contentType": {
+        "equalTo": "DLP.All"
+      },
+      "PublisherIdentifier": {
+        "equalTo": "7b5e151a-0dc4-50fd-b691-360f35f13756"
+      }
+    }
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "AF10001",
+        "message": "The permission set () sent in the request does not include the expected permission."
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "start_subscription",
+      "case": "err-403",
+      "step": 3,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "contentType": "DLP.All",
+          "PublisherIdentifier": "7b5e151a-0dc4-50fd-b691-360f35f13756"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "manage"
+    }
+  },
+  "scenarioName": "start_subscription--err-403",
+  "requiredScenarioState": "step-3",
+  "newScenarioState": "step-4"
+}

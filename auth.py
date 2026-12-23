@@ -10,6 +10,7 @@ way the official Fortinet Microsoft connectors do it.
 from __future__ import annotations
 
 import time
+from urllib.parse import urlsplit
 
 import requests
 from connectors.core.connector import ConnectorError, get_logger
@@ -26,6 +27,36 @@ LOGIN_HOST = 'https://login.microsoftonline.com'
 MANAGE_API_ROOT = 'https://manage.office.com/api/v1.0'
 MANAGE_SCOPE = 'https://manage.office.com/.default'
 TOKEN_SKEW_SECONDS = 120
+
+
+def override_base(value, default: str, label: str) -> str:
+    """The base URL of an optional override field. Empty means the real service (``default``); anything else
+    must be an http(s) URL with no credentials, query or fragment, so a mock server or proxy can stand in."""
+    value = str(value or '').strip()
+    if not value:
+        return default
+    try:
+        parts = urlsplit(value)
+        valid = (parts.scheme in ('http', 'https') and bool(parts.hostname) and not parts.username
+                 and not parts.password and not parts.query and not parts.fragment)
+    except ValueError:
+        valid = False
+    if not valid:
+        raise ConnectorError('%s must be an http or https URL without credentials, query or fragment: %r'
+                             % (label, value))
+    return value.rstrip('/')
+
+
+def login_base(config: dict | None) -> str:
+    return override_base((config or {}).get('auth_base_url'), LOGIN_HOST, 'Authority base URL (override)')
+
+
+def manage_api_root(config: dict | None) -> str:
+    """The activity feed root: the real one, or the override URL (host and any path prefix) plus /api/v1.0."""
+    value = (config or {}).get('api_base_url')
+    if not str(value or '').strip():
+        return MANAGE_API_ROOT
+    return override_base(value, '', 'API base URL (override)') + '/api/v1.0'
 
 
 def persist(config: dict, connector_info: dict | None, updates: dict) -> None:
@@ -64,7 +95,7 @@ def get_token(config: dict, connector_info: dict | None = None, *, force: bool =
     tenant = tenant_id(config)
     try:
         response = requests.post(
-            '{0}/{1}/oauth2/v2.0/token'.format(LOGIN_HOST, tenant),
+            '{0}/{1}/oauth2/v2.0/token'.format(login_base(config), tenant),
             data={'grant_type': 'client_credentials', 'client_id': client_id,
                   'client_secret': secret, 'scope': MANAGE_SCOPE},
             timeout=int(config.get('timeout') or 60),

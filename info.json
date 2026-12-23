@@ -1,7 +1,7 @@
 {
   "name": "microsoft-management-activity-v2",
   "label": "Microsoft Management Activity v2",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "Microsoft 365 audit log (Office 365 Management Activity API) on manage.office.com. Enable and disable audit subscriptions, list the content blobs of a content type for a window, fetch the audit records of a blob, and pull audit events since a time with a resume cursor. Use it for audit-driven detections (SharePoint sharing, mailbox rules, Entra sign-ins and admin actions). Application-only (client credentials): the app needs ActivityFeed.Read with admin consent, and the audit subscriptions must be enabled for the tenant.",
   "publisher": "Fortinet",
   "cs_approved": false,
@@ -388,6 +388,28 @@
         "type": "text",
         "required": false,
         "description": "(Optional) PublisherIdentifier sent with every call (a dedicated quota per publisher). Default: the tenant ID."
+      },
+      {
+        "title": "Authority Base URL (override)",
+        "name": "auth_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Microsoft Entra ID login URL, for example https://login.microsoftonline.com. Leave empty for the real service; set to a mock server for demos and tests.",
+        "tooltip": "Microsoft Entra ID login URL, for example https://login.microsoftonline.com. Leave empty for the real service; set to a mock server for demos and tests."
+      },
+      {
+        "title": "API Base URL (override)",
+        "name": "api_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": "",
+        "description": "Office 365 Management Activity API URL without the version path, for example https://manage.office.com. Leave empty for the real service; set to a mock server for demos and tests.",
+        "tooltip": "Office 365 Management Activity API URL without the version path, for example https://manage.office.com. Leave empty for the real service; set to a mock server for demos and tests."
       },
       {
         "name": "verify_ssl",

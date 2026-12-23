@@ -178,7 +178,7 @@ def list_content(config: dict, params: dict, **kwargs) -> list:
 
 def get_content(config: dict, params: dict, **kwargs) -> list:
     content_uri = _text(params, 'content_uri', required=True)
-    assert_manage_host(content_uri)
+    assert_manage_host(content_uri, config)
     return _client(config, kwargs).fetch_blob(content_uri)
 
 

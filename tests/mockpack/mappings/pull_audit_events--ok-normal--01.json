@@ -1,0 +1,80 @@
+{
+  "name": "pull_audit_events ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/v1.0/7b5e151a-0dc4-50fd-b691-360f35f13756/activity/feed/subscriptions/content",
+    "queryParameters": {
+      "contentType": {
+        "equalTo": "Audit.AzureActiveDirectory"
+      },
+      "startTime": {
+        "equalTo": "1970-01-01T16:28:25"
+      },
+      "endTime": {
+        "equalTo": "1970-01-01T15:30:14"
+      },
+      "PublisherIdentifier": {
+        "equalTo": "7b5e151a-0dc4-50fd-b691-360f35f13756"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "jsonBody": [
+      {
+        "contentUri": "{{pack.base_url}}/manage/api/v1.0/7b5e151a-0dc4-50fd-b691-360f35f13756/activity/feed/audit/20261218001821689081450$20261218030320566110049$audit_azureactivedirectory$Audit_AzureActiveDirectory$na0051",
+        "contentId": "20261218001821689081450$20261218030320566110049$audit_azureactivedirectory$Audit_AzureActiveDirectory$na0051",
+        "contentType": "Audit.AzureActiveDirectory",
+        "contentCreated": "1970-01-01T03:03:20.566Z",
+        "contentExpiration": "1970-01-01T00:18:21.689Z"
+      },
+      {
+        "contentUri": "{{pack.base_url}}/manage/api/v1.0/7b5e151a-0dc4-50fd-b691-360f35f13756/activity/feed/audit/20261218030747521103094$20261218053215461028758$audit_azureactivedirectory$Audit_AzureActiveDirectory$na0051",
+        "contentId": "20261218030747521103094$20261218053215461028758$audit_azureactivedirectory$Audit_AzureActiveDirectory$na0051",
+        "contentType": "Audit.AzureActiveDirectory",
+        "contentCreated": "1970-01-01T05:32:15.461Z",
+        "contentExpiration": "1970-01-01T00:18:21.689Z"
+      },
+      {
+        "contentUri": "{{pack.base_url}}/manage/api/v1.0/7b5e151a-0dc4-50fd-b691-360f35f13756/activity/feed/audit/20261218053315737111673$20261218152153927123593$audit_azureactivedirectory$Audit_AzureActiveDirectory$na0051",
+        "contentId": "20261218053315737111673$20261218152153927123593$audit_azureactivedirectory$Audit_AzureActiveDirectory$na0051",
+        "contentType": "Audit.AzureActiveDirectory",
+        "contentCreated": "1970-01-01T15:21:53.927Z",
+        "contentExpiration": "1970-01-01T00:18:21.689Z"
+      }
+    ],
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "pull_audit_events",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "contentType": "Audit.AzureActiveDirectory",
+          "startTime": "1970-01-01T16:28:25",
+          "endTime": "1970-01-01T15:30:14",
+          "PublisherIdentifier": "7b5e151a-0dc4-50fd-b691-360f35f13756"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "manage"
+    }
+  },
+  "scenarioName": "pull_audit_events--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -108,3 +108,5 @@ clean window ended without one. Both were run end to end.
 10. Known limits: records written while a subscription is stopped are never recorded, so stop/start is not
    a pause. Audit.General does not carry SharePoint or Exchange detail. DLP records need `DLP.All`. The
    401, 403, 404 and 429 error classes are not all captured live, so check those mocks as synthetic.
+
+The exact permission each operation needs, with the requests it makes: [docs/permissions.md](docs/permissions.md).

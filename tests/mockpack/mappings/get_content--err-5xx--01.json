@@ -1,0 +1,48 @@
+{
+  "name": "get_content err-5xx step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/v1.0/7b5e151a-0dc4-50fd-b691-360f35f13756/activity/feed/audit/20000101000000$20000101000000$audit_azureactivedirectory$Audit_AzureActiveDirectory$emea0",
+    "queryParameters": {
+      "PublisherIdentifier": {
+        "equalTo": "7b5e151a-0dc4-50fd-b691-360f35f13756"
+      }
+    }
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "AF50004",
+        "message": "An internal error occurred.  Retry the request."
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_content",
+      "case": "err-5xx",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "PublisherIdentifier": "7b5e151a-0dc4-50fd-b691-360f35f13756"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "manage"
+    }
+  },
+  "scenarioName": "get_content--err-5xx",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

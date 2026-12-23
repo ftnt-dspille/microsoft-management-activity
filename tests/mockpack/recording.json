@@ -1,0 +1,261 @@
+{
+  "_about": "Recording plan for mockpack record. $env:NAME values come from a local env file at run time and are never stored. Every case is read-only unless it says writes.",
+  "data_class": "tenant",
+  "connector_config": {
+    "tenant_id": "$env:M365_TENANT_ID",
+    "client_id": "$env:M365_CLIENT_ID",
+    "client_secret": "$env:M365_CLIENT_SECRET",
+    "publisher_identifier": "$env:M365_TENANT_ID",
+    "verify_ssl": true,
+    "timeout": 30
+  },
+  "source": {
+    "vendor": "Office 365 Management Activity API",
+    "api_version": "v1.0",
+    "docs": "https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-reference"
+  },
+  "cases": [
+    {
+      "operation": "health_check",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {},
+      "writes": false
+    },
+    {
+      "operation": "health_check",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED-wrong-on-purpose"
+      },
+      "params": {},
+      "note": "Wrong client secret on purpose: the token endpoint refuses it (invalid_client).",
+      "writes": false
+    },
+    {
+      "operation": "list_subscriptions",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {},
+      "writes": false
+    },
+    {
+      "operation": "list_subscriptions",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED-wrong-on-purpose"
+      },
+      "params": {},
+      "note": "Wrong client secret on purpose.",
+      "writes": false
+    },
+    {
+      "operation": "start_subscription",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "content_type": "Audit.General"
+      },
+      "note": "Starting an already enabled content type is idempotent: it changes nothing in the tenant. Needs ActivityFeed.Read.",
+      "writes": true,
+      "throwaway_ids": [
+        "contentType=Audit.General"
+      ]
+    },
+    {
+      "operation": "start_subscription",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "permission",
+      "params": {
+        "content_type": "DLP.All"
+      },
+      "note": "DLP.All needs the ActivityFeed.ReadDlp application permission, which the app lacks: the API answers AF10001 (HTTP 401 on the wire).",
+      "writes": true,
+      "throwaway_ids": [
+        "contentType=DLP.All"
+      ]
+    },
+    {
+      "operation": "stop_subscription",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "permission",
+      "params": {
+        "content_type": "DLP.All"
+      },
+      "note": "Same missing ActivityFeed.ReadDlp permission (AF10001).",
+      "writes": true,
+      "throwaway_ids": [
+        "contentType=DLP.All"
+      ]
+    },
+    {
+      "operation": "list_content",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "content_type": "Audit.SharePoint",
+        "start_time": "$env:MC_START",
+        "end_time": "$env:MC_END"
+      },
+      "writes": false
+    },
+    {
+      "operation": "list_content",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "content_type": "Audit.SharePoint",
+        "start_time": "$env:MC_EMPTY_START",
+        "end_time": "$env:MC_EMPTY_END"
+      },
+      "note": "A one minute window with no audit content.",
+      "writes": false
+    },
+    {
+      "operation": "list_content",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "permission",
+      "params": {
+        "content_type": "DLP.All",
+        "start_time": "$env:MC_START",
+        "end_time": "$env:MC_END"
+      },
+      "note": "ActivityFeed.ReadDlp missing (AF10001).",
+      "writes": false
+    },
+    {
+      "operation": "list_content",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED-wrong-on-purpose"
+      },
+      "params": {
+        "content_type": "Audit.SharePoint",
+        "start_time": "$env:MC_START",
+        "end_time": "$env:MC_END"
+      },
+      "note": "Wrong client secret on purpose.",
+      "writes": false
+    },
+    {
+      "operation": "get_content",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "content_uri": "$env:MC_CONTENT_URI"
+      },
+      "writes": false
+    },
+    {
+      "operation": "get_content",
+      "case": "err-5xx",
+      "kind": "error",
+      "variant": "5xx",
+      "params": {
+        "content_uri": "$env:MC_CONTENT_URI_BAD"
+      },
+      "note": "A well formed blob id that does not exist: the API answers AF50004 (HTTP 500), not 404.",
+      "writes": false
+    },
+    {
+      "operation": "get_content",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "content_uri": "$env:MC_CONTENT_URI_MALFORMED"
+      },
+      "note": "A malformed blob key: AF20052.",
+      "writes": false
+    },
+    {
+      "operation": "pull_audit_events",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "content_type": "Audit.AzureActiveDirectory",
+        "since": "$env:MC_START",
+        "limit": 20
+      },
+      "writes": false
+    },
+    {
+      "operation": "pull_audit_events",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "content_type": "Audit.SharePoint",
+        "since": "$env:MC_EMPTY_START",
+        "until": "$env:MC_EMPTY_END"
+      },
+      "note": "A one minute window with no audit content.",
+      "writes": false
+    },
+    {
+      "operation": "pull_audit_events",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "permission",
+      "params": {
+        "content_type": "DLP.All",
+        "since": "$env:MC_START"
+      },
+      "note": "ActivityFeed.ReadDlp missing (AF10001).",
+      "writes": false
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "method": "GET",
+        "path": "/subscriptions/list"
+      },
+      "writes": false
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "method": "GET",
+        "path": "/subscriptions/nonexistent"
+      },
+      "note": "An unknown feed path.",
+      "writes": false
+    },
+    {
+      "operation": "stop_subscription",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "content_type": "Audit.General"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "contentType=Audit.General"
+      ],
+      "note": "Stops the Audit.General subscription; the lab restarts it right after."
+    }
+  ]
+}

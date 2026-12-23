@@ -26,9 +26,12 @@ MAX_CONTENT_PAGES = 50
 PUBLISHER_PARAM = 'PublisherIdentifier'
 
 
-def assert_manage_host(url: str) -> None:
+def assert_manage_host(url: str, config: dict | None = None) -> None:
     host = urlparse(url).netloc.lower()
-    if host != MANAGE_HOST:
+    allowed = MANAGE_HOST
+    if str((config or {}).get('api_base_url') or '').strip():
+        allowed = urlparse(auth.manage_api_root(config)).netloc.lower()
+    if host != allowed:
         raise ConnectorError('Refusing to call a host other than the Management Activity API ({0})'.format(host))
 
 
@@ -44,13 +47,13 @@ class ActivityClient:
 
     @property
     def feed_root(self) -> str:
-        return '{0}/{1}/activity/feed'.format(auth.MANAGE_API_ROOT, self.tenant)
+        return '{0}/{1}/activity/feed'.format(auth.manage_api_root(self.config), self.tenant)
 
     def resolve(self, path_or_url: str) -> str:
         """Absolute URL for a feed-relative path, or the URL itself when it is absolute."""
         target = str(path_or_url or '').strip()
         if target.lower().startswith('http'):
-            assert_manage_host(target)
+            assert_manage_host(target, self.config)
             return target
         return self.feed_root + ('' if target.startswith('/') else '/') + target
 

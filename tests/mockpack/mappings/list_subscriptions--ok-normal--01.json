@@ -1,0 +1,64 @@
+{
+  "name": "list_subscriptions ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/v1.0/7b5e151a-0dc4-50fd-b691-360f35f13756/activity/feed/subscriptions/list",
+    "queryParameters": {
+      "PublisherIdentifier": {
+        "equalTo": "7b5e151a-0dc4-50fd-b691-360f35f13756"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "jsonBody": [
+      {
+        "contentType": "Audit.AzureActiveDirectory",
+        "status": "enabled",
+        "webhook": null
+      },
+      {
+        "contentType": "Audit.Exchange",
+        "status": "enabled",
+        "webhook": null
+      },
+      {
+        "contentType": "Audit.General",
+        "status": "enabled",
+        "webhook": null
+      },
+      {
+        "contentType": "Audit.SharePoint",
+        "status": "enabled",
+        "webhook": null
+      }
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_subscriptions",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "PublisherIdentifier": "7b5e151a-0dc4-50fd-b691-360f35f13756"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "manage"
+    }
+  },
+  "scenarioName": "list_subscriptions--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}
